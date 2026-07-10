@@ -15,9 +15,10 @@ import { matchKnownQuestionKey } from '@/lib/knownQuestions'
 
 interface HomeProps {
   prefs: FanPrefs
+  onChangeMatch: () => void
 }
 
-export function Home({ prefs }: HomeProps) {
+export function Home({ prefs, onChangeMatch }: HomeProps) {
   const [result, setResult] = useState<AssistResult | null>(null)
   const [error, setError] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -75,7 +76,12 @@ export function Home({ prefs }: HomeProps) {
         />
       ) : (
         <>
-          <MatchHeader venueId={prefs.venueId} languageCode={prefs.languageCode} kickoffISO={prefs.kickoffISO} />
+          <MatchHeader
+            venueId={prefs.venueId}
+            languageCode={prefs.languageCode}
+            kickoffISO={prefs.kickoffISO}
+            onChangeMatch={onChangeMatch}
+          />
           <PromptChips languageCode={prefs.languageCode} onSelect={handleAsk} />
           <ChatInput languageCode={prefs.languageCode} onSubmit={handleAsk} />
           <SessionCounter languageCode={prefs.languageCode} count={sessionCount} />

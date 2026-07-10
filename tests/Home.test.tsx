@@ -26,12 +26,12 @@ describe('Home', () => {
   })
 
   it('shows the normal Home view by default', () => {
-    render(<Home prefs={prefs} />)
+    render(<Home prefs={prefs} onChangeMatch={() => {}} />)
     expect(screen.getByText('How do I get there?')).toBeInTheDocument()
   })
 
   it('navigates to the answer screen when a prompt chip is tapped, and back returns to Home', async () => {
-    render(<Home prefs={prefs} />)
+    render(<Home prefs={prefs} onChangeMatch={() => {}} />)
 
     fireEvent.click(screen.getByText('How do I get there?'))
 
@@ -45,7 +45,7 @@ describe('Home', () => {
   })
 
   it('offers the other three common questions as follow-ups on the answer screen', async () => {
-    render(<Home prefs={prefs} />)
+    render(<Home prefs={prefs} onChangeMatch={() => {}} />)
     fireEvent.click(screen.getByText('How do I get there?'))
     await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
 
@@ -56,7 +56,7 @@ describe('Home', () => {
 
   it('resets the volunteer toggle to fan-language when a new question is asked', async () => {
     const frPrefs: FanPrefs = { venueId: 'metlife', languageCode: 'fr' }
-    render(<Home prefs={frPrefs} />)
+    render(<Home prefs={frPrefs} onChangeMatch={() => {}} />)
 
     fireEvent.click(screen.getByText("Comment s'y rendre ?"))
     await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
@@ -71,9 +71,16 @@ describe('Home', () => {
     expect(screen.queryByText('Masquer')).not.toBeInTheDocument()
   })
 
+  it('fires onChangeMatch when the MatchHeader edit button is tapped', () => {
+    const onChangeMatch = vi.fn()
+    render(<Home prefs={prefs} onChangeMatch={onChangeMatch} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Change match or language' }))
+    expect(onChangeMatch).toHaveBeenCalledTimes(1)
+  })
+
   it('sends the matching questionKey for a known common question', async () => {
     const bmoPrefs: FanPrefs = { venueId: 'bmo-field', languageCode: 'en' }
-    render(<Home prefs={bmoPrefs} />)
+    render(<Home prefs={bmoPrefs} onChangeMatch={() => {}} />)
     fireEvent.click(screen.getByText('How do I get there?'))
     await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
 
@@ -86,7 +93,7 @@ describe('Home', () => {
 
   it('sends no questionKey for a free-typed question that matches none of the 4 known ones', async () => {
     const bmoPrefs: FanPrefs = { venueId: 'bmo-field', languageCode: 'en' }
-    render(<Home prefs={bmoPrefs} />)
+    render(<Home prefs={bmoPrefs} onChangeMatch={() => {}} />)
     const input = screen.getByPlaceholderText('Ask anything about today...')
     fireEvent.change(input, { target: { value: 'Is there a cash machine nearby?' } })
     fireEvent.click(screen.getByText('Send'))
