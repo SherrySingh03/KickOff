@@ -56,6 +56,7 @@ export interface UiStrings {
   routeListAriaLabel: string
   venueMapAriaLabel: string
   answerFooterHint: string
+  changeMatchLabel: string
 }
 
 const en: UiStrings = {
@@ -116,6 +117,7 @@ const en: UiStrings = {
   routeListAriaLabel: 'Getting to {venue}, in text form',
   venueMapAriaLabel: 'Map of {venue} and nearby transit points',
   answerFooterHint: 'ANSWER · TAP THE DARK BAR TO FLIP →',
+  changeMatchLabel: 'Change match or language',
 }
 
 const es: UiStrings = {
@@ -177,6 +179,7 @@ const es: UiStrings = {
   routeListAriaLabel: 'Cómo llegar a {venue}, en forma de texto',
   venueMapAriaLabel: 'Mapa de {venue} y puntos de transporte cercanos',
   answerFooterHint: 'RESPUESTA · TOCA LA BARRA OSCURA PARA CAMBIAR →',
+  changeMatchLabel: 'Cambiar partido o idioma',
 }
 
 const pt: UiStrings = {
@@ -238,6 +241,7 @@ const pt: UiStrings = {
   routeListAriaLabel: 'Como chegar a {venue}, em forma de texto',
   venueMapAriaLabel: 'Mapa de {venue} e pontos de transporte próximos',
   answerFooterHint: 'RESPOSTA · TOQUE NA BARRA ESCURA PARA ALTERNAR →',
+  changeMatchLabel: 'Alterar partida ou idioma',
 }
 
 const fr: UiStrings = {
@@ -299,6 +303,7 @@ const fr: UiStrings = {
   routeListAriaLabel: 'Comment se rendre à {venue}, en version texte',
   venueMapAriaLabel: 'Carte de {venue} et des points de transport à proximité',
   answerFooterHint: 'RÉPONSE · TOUCHEZ LA BARRE SOMBRE POUR BASCULER →',
+  changeMatchLabel: 'Changer de match ou de langue',
 }
 
 const ar: UiStrings = {
@@ -360,6 +365,7 @@ const ar: UiStrings = {
   routeListAriaLabel: 'كيفية الوصول إلى {venue}، بصيغة نصية',
   venueMapAriaLabel: 'خريطة {venue} ونقاط المواصلات القريبة',
   answerFooterHint: 'الإجابة · اضغط على الشريط الداكن للتبديل ←',
+  changeMatchLabel: 'تغيير المباراة أو اللغة',
 }
 
 const de: UiStrings = {
@@ -421,6 +427,7 @@ const de: UiStrings = {
   routeListAriaLabel: 'Anreise zu {venue}, als Text',
   venueMapAriaLabel: 'Karte von {venue} und nahen Verkehrspunkten',
   answerFooterHint: 'ANTWORT · TIPPEN SIE AUF DIE DUNKLE LEISTE ZUM WECHSELN →',
+  changeMatchLabel: 'Spiel oder Sprache ändern',
 }
 
 const ja: UiStrings = {
@@ -481,6 +488,7 @@ const ja: UiStrings = {
   routeListAriaLabel: '{venue}への行き方(テキスト版)',
   venueMapAriaLabel: '{venue}と周辺の交通拠点の地図',
   answerFooterHint: '回答 · 暗いバーをタップして切り替え →',
+  changeMatchLabel: '試合や言語を変更',
 }
 
 const ko: UiStrings = {
@@ -541,6 +549,7 @@ const ko: UiStrings = {
   routeListAriaLabel: '{venue}까지 가는 방법 (텍스트)',
   venueMapAriaLabel: '{venue}과 주변 교통 지점 지도',
   answerFooterHint: '답변 · 어두운 바를 탭하여 전환 →',
+  changeMatchLabel: '경기 또는 언어 변경',
 }
 
 export const uiStrings: Record<string, UiStrings> = { en, es, pt, fr, ar, de, ja, ko }

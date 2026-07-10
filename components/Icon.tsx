@@ -28,6 +28,7 @@ export type IconName =
   | 'home'
   | 'map'
   | 'arrowBack'
+  | 'edit'
 
 interface IconProps {
   name: IconName
@@ -207,6 +208,12 @@ const paths: Record<IconName, JSX.Element> = {
     </>
   ),
   arrowBack: <path d="M11 5.5 4.5 12l6.5 6.5M4.5 12h15" />,
+  edit: (
+    <>
+      <path d="M4 20h4L18.5 9.5a2 2 0 0 0 0-2.83l-1.17-1.17a2 2 0 0 0-2.83 0L4 15v5Z" />
+      <path d="M13.5 6.5 17.5 10.5" />
+    </>
+  ),
 }
 
 export function Icon({ name, size = 24, className, label }: IconProps) {
