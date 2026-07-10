@@ -1,0 +1,101 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { Home } from '@/components/Home'
+import type { FanPrefs } from '@/types'
+
+const prefs: FanPrefs = { venueId: 'metlife', languageCode: 'en' }
+
+describe('Home', () => {
+  let fetchMock: ReturnType<typeof vi.fn>
+
+  beforeEach(() => {
+    fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        format: 'prose',
+        answerInFanLanguage: 'Take the train.',
+        answerInStaffLanguage: 'Take the train.',
+        grounded: true,
+      }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('shows the normal Home view by default', () => {
+    render(<Home prefs={prefs} />)
+    expect(screen.getByText('How do I get there?')).toBeInTheDocument()
+  })
+
+  it('navigates to the answer screen when a prompt chip is tapped, and back returns to Home', async () => {
+    render(<Home prefs={prefs} />)
+
+    fireEvent.click(screen.getByText('How do I get there?'))
+
+    expect(screen.queryByRole('heading', { name: 'MetLife Stadium' })).not.toBeInTheDocument()
+    await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
+    expect(screen.getAllByText('How do I get there?').length).toBeGreaterThan(0)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+    expect(screen.getByText('How do I get there?')).toBeInTheDocument()
+    expect(screen.queryByText('Take the train.')).not.toBeInTheDocument()
+  })
+
+  it('offers the other three common questions as follow-ups on the answer screen', async () => {
+    render(<Home prefs={prefs} />)
+    fireEvent.click(screen.getByText('How do I get there?'))
+    await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
+
+    expect(screen.getByText('What can I bring in?')).toBeInTheDocument()
+    expect(screen.getByText('When should I leave?')).toBeInTheDocument()
+    expect(screen.getByText('Getting back after the match')).toBeInTheDocument()
+  })
+
+  it('resets the volunteer toggle to fan-language when a new question is asked', async () => {
+    const frPrefs: FanPrefs = { venueId: 'metlife', languageCode: 'fr' }
+    render(<Home prefs={frPrefs} />)
+
+    fireEvent.click(screen.getByText("Comment s'y rendre ?"))
+    await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
+
+    fireEvent.click(screen.getByText('Montrer à un bénévole · English'))
+    expect(screen.getByText('Masquer')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByText("Qu'est-ce que je peux apporter ?"))
+    await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
+
+    expect(screen.getByText('Montrer à un bénévole · English')).toBeInTheDocument()
+    expect(screen.queryByText('Masquer')).not.toBeInTheDocument()
+  })
+
+  it('sends the matching questionKey for a known common question', async () => {
+    const bmoPrefs: FanPrefs = { venueId: 'bmo-field', languageCode: 'en' }
+    render(<Home prefs={bmoPrefs} />)
+    fireEvent.click(screen.getByText('How do I get there?'))
+    await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
+
+    const assistCall = fetchMock.mock.calls.find(
+      (call): call is [string, RequestInit] => typeof call[0] === 'string' && call[0].includes('/api/assist')
+    )
+    const sentBody = JSON.parse(assistCall![1].body as string)
+    expect(sentBody.questionKey).toBe('transit')
+  })
+
+  it('sends no questionKey for a free-typed question that matches none of the 4 known ones', async () => {
+    const bmoPrefs: FanPrefs = { venueId: 'bmo-field', languageCode: 'en' }
+    render(<Home prefs={bmoPrefs} />)
+    const input = screen.getByPlaceholderText('Ask anything about today...')
+    fireEvent.change(input, { target: { value: 'Is there a cash machine nearby?' } })
+    fireEvent.click(screen.getByText('Send'))
+    await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
+
+    const assistCall = fetchMock.mock.calls.find(
+      (call): call is [string, RequestInit] => typeof call[0] === 'string' && call[0].includes('/api/assist')
+    )
+    const sentBody = JSON.parse(assistCall![1].body as string)
+    expect(sentBody.questionKey).toBeUndefined()
+  })
+})
