@@ -10,6 +10,7 @@ export type IconName =
   | 'swapHorizontal'
   | 'train'
   | 'bus'
+  | 'walk'
   | 'backpack'
   | 'accessible'
   | 'parking'
@@ -105,6 +106,12 @@ const paths: Record<IconName, JSX.Element> = {
       <path d="M4.25 11h15.5M8 17.25v2M16 17.25v2" />
       <circle cx="7.75" cy="14.25" r="0.75" fill="currentColor" stroke="none" />
       <circle cx="16.25" cy="14.25" r="0.75" fill="currentColor" stroke="none" />
+    </>
+  ),
+  walk: (
+    <>
+      <circle cx="12" cy="4.75" r="1.75" />
+      <path d="M9.25 9.25 12 8.25l3 1.5 1.75 3M12 8.25l-1.25 5-3 2.5M11 13.25l2.75 1.5-.75 4.5" />
     </>
   ),
   backpack: (
