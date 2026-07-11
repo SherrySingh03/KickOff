@@ -1,47 +1,89 @@
 'use client'
 
-import { useState } from 'react'
-import { venues } from '@/data/venues'
+import { useEffect, useState } from 'react'
+import { getVenue } from '@/lib/venueLookup'
+import { getFixtures } from '@/lib/fixtures'
+import { formatRoundLabel } from '@/lib/roundLabels'
 import { LanguagePicker } from './LanguagePicker'
 import { Icon } from './Icon'
 import { savePrefs } from '@/lib/storage'
 import { syncDocumentLanguage } from './RtlSync'
 import { getUiStrings } from '@/i18n/ui-strings'
-import type { FanPrefs } from '@/types'
+import type { FanPrefs, Fixture } from '@/types'
 
 interface SetupProps {
   onComplete: (prefs: FanPrefs) => void
   initialPrefs?: FanPrefs
 }
 
-function defaultKickoffLocal(): string {
-  const date = new Date(Date.now() + 3 * 60 * 60 * 1000)
-  date.setMinutes(Math.round(date.getMinutes() / 30) * 30, 0, 0)
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
-}
-
-function kickoffLocalFromISO(iso: string): string {
-  const date = new Date(iso)
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
-}
-
 export function Setup({ onComplete, initialPrefs }: SetupProps) {
-  const [venueId, setVenueId] = useState<string>(initialPrefs?.venueId ?? venues[0]!.id)
   const [languageCode, setLanguageCode] = useState<string>(initialPrefs?.languageCode ?? 'en')
-  const [kickoffLocal, setKickoffLocal] = useState<string>(() =>
-    initialPrefs?.kickoffISO ? kickoffLocalFromISO(initialPrefs.kickoffISO) : defaultKickoffLocal()
-  )
+  const [fixtureId, setFixtureId] = useState<string | undefined>(initialPrefs?.fixtureId)
+  const [fixtures, setFixtures] = useState<Fixture[] | null>(null)
   const strings = getUiStrings(languageCode)
 
+  useEffect(() => {
+    let cancelled = false
+    getFixtures().then((result) => {
+      if (!cancelled) setFixtures(result)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
   function handleContinue() {
-    const kickoff = kickoffLocal ? new Date(kickoffLocal) : undefined
-    const kickoffISO = kickoff && !Number.isNaN(kickoff.getTime()) ? kickoff.toISOString() : undefined
-    const prefs: FanPrefs = { venueId, languageCode, kickoffISO }
+    const fixture = fixtures?.find((f) => f.fixtureId === fixtureId)
+    if (!fixture) return
+    const prefs: FanPrefs = { venueId: fixture.venueId, languageCode, fixtureId: fixture.fixtureId }
     savePrefs(prefs)
     syncDocumentLanguage(languageCode)
     onComplete(prefs)
+  }
+
+  const upcoming = fixtures?.filter((f) => f.status === 'upcoming') ?? []
+  const past = fixtures?.filter((f) => f.status === 'past') ?? []
+
+  function renderFixtureRow(fixture: Fixture) {
+    const venue = getVenue(fixture.venueId)
+    const team1 = fixture.team1IsTbd ? strings.fixtureTbdLabel : fixture.team1
+    const team2 = fixture.team2IsTbd ? strings.fixtureTbdLabel : fixture.team2
+    const dateLabel = new Date(fixture.kickoffISO).toLocaleDateString(languageCode, {
+      month: 'short',
+      day: 'numeric',
+    })
+
+    return (
+      <button
+        key={fixture.fixtureId}
+        type="button"
+        role="radio"
+        aria-checked={fixture.fixtureId === fixtureId}
+        onClick={() => setFixtureId(fixture.fixtureId)}
+        className={`flex items-center gap-3.5 rounded-lg border px-4 py-3.5 text-left transition-colors ${
+          fixture.fixtureId === fixtureId
+            ? 'border-pine bg-surface shadow-sm'
+            : 'border-line bg-surface text-ink-muted hover:border-pine/40'
+        }`}
+      >
+        <Icon name="stadium" size={24} className="shrink-0 text-pine" />
+        <span className="flex-1">
+          <span className="block font-semibold text-ink">
+            {team1} {strings.fixtureVsSeparator} {team2}
+          </span>
+          <span className="block text-sm text-ink-muted">
+            {venue?.name} · {formatRoundLabel(fixture.round, strings)}
+          </span>
+          <span className="block text-xs text-ink-muted">{dateLabel}</span>
+        </span>
+        {fixture.status === 'past' && (
+          <span className="shrink-0 rounded-full bg-line px-2 py-0.5 text-[11px] font-medium text-ink-muted">
+            {strings.pastMatchBadgeLabel}
+          </span>
+        )}
+        <Icon name="chevronRight" size={20} className="shrink-0 text-disabled" />
+      </button>
+    )
   }
 
   return (
@@ -64,55 +106,40 @@ export function Setup({ onComplete, initialPrefs }: SetupProps) {
         <LanguagePicker value={languageCode} onChange={setLanguageCode} />
       </section>
 
-      <section aria-labelledby="venue-heading" className="space-y-3">
-        <h2 id="venue-heading" className="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
+      <section aria-labelledby="fixture-heading" className="space-y-3">
+        <h2 id="fixture-heading" className="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
           {strings.setupVenuePrompt}
         </h2>
-        <div role="radiogroup" aria-label={strings.ariaVenueGroup} className="grid gap-2.5">
-          {venues.map((venue) => (
-            <button
-              key={venue.id}
-              type="button"
-              role="radio"
-              aria-checked={venue.id === venueId}
-              onClick={() => setVenueId(venue.id)}
-              className={`flex items-center gap-3.5 rounded-lg border px-4 py-3.5 text-left transition-colors ${
-                venue.id === venueId
-                  ? 'border-pine bg-surface shadow-sm'
-                  : 'border-line bg-surface text-ink-muted hover:border-pine/40'
-              }`}
-            >
-              <Icon name="stadium" size={24} className="shrink-0 text-pine" />
-              <span className="flex-1">
-                <span className="block font-semibold text-ink">{venue.name}</span>
-                <span className="block text-sm text-ink-muted">{venue.city}</span>
-              </span>
-              <Icon name="chevronRight" size={20} className="shrink-0 text-disabled" />
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="kickoff-heading" className="space-y-3">
-        <h2 id="kickoff-heading" className="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
-          {strings.setupKickoffPrompt}
-        </h2>
-        <label className="flex items-center gap-3.5 rounded-lg border border-line bg-surface px-4 py-3.5">
-          <Icon name="schedule" size={22} className="shrink-0 text-pine" />
-          <span className="sr-only">{strings.ariaKickoffLabel}</span>
-          <input
-            type="datetime-local"
-            value={kickoffLocal}
-            onChange={(event) => setKickoffLocal(event.target.value)}
-            className="min-w-0 flex-1 bg-transparent text-base text-ink focus:outline-none"
-          />
-        </label>
+        {fixtures !== null && fixtures.length === 0 && (
+          <p className="text-sm text-ink-muted">{strings.fixtureUnavailableLabel}</p>
+        )}
+        {fixtures !== null && fixtures.length > 0 && (
+          <div role="radiogroup" aria-label={strings.ariaFixtureGroup} className="grid gap-2.5">
+            {upcoming.length > 0 && (
+              <>
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                  {strings.setupUpcomingSectionLabel}
+                </h3>
+                {upcoming.map(renderFixtureRow)}
+              </>
+            )}
+            {past.length > 0 && (
+              <>
+                <h3 className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                  {strings.setupPastSectionLabel}
+                </h3>
+                {past.map(renderFixtureRow)}
+              </>
+            )}
+          </div>
+        )}
       </section>
 
       <button
         type="button"
         onClick={handleContinue}
-        className="flex items-center justify-center gap-2 rounded-xl bg-pine px-4 py-3.5 text-base font-semibold text-on-dark shadow-[0_8px_20px_-6px_rgba(30,110,91,0.5)] transition-opacity hover:opacity-90"
+        disabled={!fixtureId}
+        className="flex items-center justify-center gap-2 rounded-xl bg-pine px-4 py-3.5 text-base font-semibold text-on-dark shadow-[0_8px_20px_-6px_rgba(30,110,91,0.5)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {strings.setupContinue}
       </button>

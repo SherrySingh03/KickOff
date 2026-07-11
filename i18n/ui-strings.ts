@@ -6,9 +6,6 @@ export interface UiStrings {
   setupContinue: string
   setupFooterNote: string
   ariaLanguageGroup: string
-  ariaVenueGroup: string
-  setupKickoffPrompt: string
-  ariaKickoffLabel: string
   venueGuideLinkLabel: string
   matchDayEyebrow: string
   kickoffLabel: string
@@ -81,9 +78,6 @@ const en: UiStrings = {
   setupContinue: 'Continue',
   setupFooterNote: 'About 20 seconds · change anytime',
   ariaLanguageGroup: 'Language',
-  ariaVenueGroup: 'Venue',
-  setupKickoffPrompt: "When's kickoff?",
-  ariaKickoffLabel: 'Kickoff time',
   venueGuideLinkLabel: 'Map & venue guide',
   matchDayEyebrow: 'Match day · in {hours}h {minutes}m',
   kickoffLabel: 'Kickoff',
@@ -156,9 +150,6 @@ const es: UiStrings = {
   setupContinue: 'Continuar',
   setupFooterNote: 'Unos 20 segundos · cambia cuando quieras',
   ariaLanguageGroup: 'Idioma',
-  ariaVenueGroup: 'Sede',
-  setupKickoffPrompt: '¿Cuándo es el inicio?',
-  ariaKickoffLabel: 'Hora del inicio',
   venueGuideLinkLabel: 'Mapa y guía de la sede',
   matchDayEyebrow: 'Día de partido · en {hours}h {minutes}m',
   kickoffLabel: 'Inicio',
@@ -232,9 +223,6 @@ const pt: UiStrings = {
   setupContinue: 'Continuar',
   setupFooterNote: 'Cerca de 20 segundos · altere quando quiser',
   ariaLanguageGroup: 'Idioma',
-  ariaVenueGroup: 'Sede',
-  setupKickoffPrompt: 'Quando é o início?',
-  ariaKickoffLabel: 'Horário de início',
   venueGuideLinkLabel: 'Mapa e guia da sede',
   matchDayEyebrow: 'Dia de jogo · em {hours}h {minutes}m',
   kickoffLabel: 'Início',
@@ -308,9 +296,6 @@ const fr: UiStrings = {
   setupContinue: 'Continuer',
   setupFooterNote: 'Environ 20 secondes · modifiable à tout moment',
   ariaLanguageGroup: 'Langue',
-  ariaVenueGroup: 'Site',
-  setupKickoffPrompt: "C'est quand, le coup d'envoi ?",
-  ariaKickoffLabel: "Heure du coup d'envoi",
   venueGuideLinkLabel: 'Carte et guide du site',
   matchDayEyebrow: "Jour de match · dans {hours}h {minutes}m",
   kickoffLabel: "Coup d'envoi",
@@ -384,9 +369,6 @@ const ar: UiStrings = {
   setupContinue: 'متابعة',
   setupFooterNote: 'حوالي 20 ثانية · يمكنك التغيير في أي وقت',
   ariaLanguageGroup: 'اللغة',
-  ariaVenueGroup: 'الملعب',
-  setupKickoffPrompt: 'متى الانطلاق؟',
-  ariaKickoffLabel: 'وقت الانطلاق',
   venueGuideLinkLabel: 'الخريطة ودليل الملعب',
   matchDayEyebrow: 'يوم المباراة · خلال {hours} س {minutes} د',
   kickoffLabel: 'الانطلاق',
@@ -460,9 +442,6 @@ const de: UiStrings = {
   setupContinue: 'Weiter',
   setupFooterNote: 'Etwa 20 Sekunden · jederzeit änderbar',
   ariaLanguageGroup: 'Sprache',
-  ariaVenueGroup: 'Spielstätte',
-  setupKickoffPrompt: 'Wann ist Anpfiff?',
-  ariaKickoffLabel: 'Anpfiffzeit',
   venueGuideLinkLabel: 'Karte & Stadionguide',
   matchDayEyebrow: 'Spieltag · in {hours}Std {minutes}Min',
   kickoffLabel: 'Anpfiff',
@@ -536,9 +515,6 @@ const ja: UiStrings = {
   setupContinue: '続ける',
   setupFooterNote: '約20秒 · いつでも変更できます',
   ariaLanguageGroup: '言語',
-  ariaVenueGroup: '会場',
-  setupKickoffPrompt: 'キックオフはいつですか?',
-  ariaKickoffLabel: 'キックオフ時刻',
   venueGuideLinkLabel: '地図と会場ガイド',
   matchDayEyebrow: '試合当日 · あと{hours}時間{minutes}分',
   kickoffLabel: 'キックオフ',
@@ -611,9 +587,6 @@ const ko: UiStrings = {
   setupContinue: '계속',
   setupFooterNote: '약 20초 소요 · 언제든지 변경 가능',
   ariaLanguageGroup: '언어',
-  ariaVenueGroup: '경기장',
-  setupKickoffPrompt: '킥오프는 언제인가요?',
-  ariaKickoffLabel: '킥오프 시간',
   venueGuideLinkLabel: '지도 및 경기장 안내',
   matchDayEyebrow: '경기 당일 · {hours}시간 {minutes}분 후',
   kickoffLabel: '킥오프',
