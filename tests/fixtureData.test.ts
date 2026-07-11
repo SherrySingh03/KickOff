@@ -12,12 +12,12 @@ import {
 } from '@/lib/fixtureData'
 
 const stadiums: RawStadium[] = [
-  { name: 'MetLife Stadium', city: 'New York/New Jersey (East Rutherford)', country: 'us', timezone: 'UTC-4', capacity: 82500 },
-  { name: 'Estadio Azteca', city: 'Mexico City', country: 'mx', timezone: 'UTC-6', capacity: 83000 },
-  { name: 'BMO Field', city: 'Toronto', country: 'ca', timezone: 'UTC-4', capacity: 45000 },
-  { name: 'AT&T Stadium', city: 'Dallas (Arlington)', country: 'us', timezone: 'UTC-5', capacity: 80000 },
-  { name: 'Mercedes-Benz Stadium', city: 'Atlanta', country: 'us', timezone: 'UTC-4', capacity: 71000 },
-  { name: 'Hard Rock Stadium', city: 'Miami (Miami Gardens)', country: 'us', timezone: 'UTC-4', capacity: 65000 },
+  { name: 'MetLife Stadium', city: 'New York/New Jersey (East Rutherford)' },
+  { name: 'Estadio Azteca', city: 'Mexico City' },
+  { name: 'BMO Field', city: 'Toronto' },
+  { name: 'AT&T Stadium', city: 'Dallas (Arlington)' },
+  { name: 'Mercedes-Benz Stadium', city: 'Atlanta' },
+  { name: 'Hard Rock Stadium', city: 'Miami (Miami Gardens)' },
 ]
 
 describe('resolveGroundToVenueId', () => {

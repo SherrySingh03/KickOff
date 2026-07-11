@@ -3,9 +3,6 @@ import type { Fixture } from '@/types'
 export interface RawStadium {
   name: string
   city: string
-  country: string
-  timezone: string
-  capacity: number
 }
 
 export interface RawMatch {
