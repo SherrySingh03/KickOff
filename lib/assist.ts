@@ -3,6 +3,7 @@ import type { VisualAnswerIconType } from './visualAnswer'
 
 export interface ProseAssistResult {
   format: 'prose'
+  questionInStaffLanguage: string
   answerInFanLanguage: string
   answerInStaffLanguage: string
   grounded: boolean
@@ -19,6 +20,7 @@ export interface VisualAnswerStep {
 
 export interface VisualAssistResult {
   format: 'visual'
+  questionInStaffLanguage: string
   titleInFanLanguage: string
   titleInStaffLanguage: string
   introInFanLanguage: string
@@ -40,6 +42,7 @@ export function hashQuestion(question: string, venueId: string, languageCode: st
 
 function isValidProseResult(candidate: Record<string, unknown>): boolean {
   return (
+    typeof candidate.questionInStaffLanguage === 'string' &&
     typeof candidate.answerInFanLanguage === 'string' &&
     typeof candidate.answerInStaffLanguage === 'string' &&
     typeof candidate.grounded === 'boolean'
@@ -48,6 +51,7 @@ function isValidProseResult(candidate: Record<string, unknown>): boolean {
 
 function isValidVisualResult(candidate: Record<string, unknown>): boolean {
   return (
+    typeof candidate.questionInStaffLanguage === 'string' &&
     typeof candidate.titleInFanLanguage === 'string' &&
     typeof candidate.titleInStaffLanguage === 'string' &&
     typeof candidate.introInFanLanguage === 'string' &&

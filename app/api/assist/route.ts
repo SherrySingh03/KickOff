@@ -41,16 +41,18 @@ function buildContext(venueId: string) {
 const proseResponseSchema = {
   type: SchemaType.OBJECT,
   properties: {
+    questionInStaffLanguage: { type: SchemaType.STRING },
     answerInFanLanguage: { type: SchemaType.STRING },
     answerInStaffLanguage: { type: SchemaType.STRING },
     grounded: { type: SchemaType.BOOLEAN },
   },
-  required: ['answerInFanLanguage', 'answerInStaffLanguage', 'grounded'],
+  required: ['questionInStaffLanguage', 'answerInFanLanguage', 'answerInStaffLanguage', 'grounded'],
 }
 
 const visualResponseSchema = {
   type: SchemaType.OBJECT,
   properties: {
+    questionInStaffLanguage: { type: SchemaType.STRING },
     titleInFanLanguage: { type: SchemaType.STRING },
     titleInStaffLanguage: { type: SchemaType.STRING },
     introInFanLanguage: { type: SchemaType.STRING },
@@ -73,6 +75,7 @@ const visualResponseSchema = {
     grounded: { type: SchemaType.BOOLEAN },
   },
   required: [
+    'questionInStaffLanguage',
     'titleInFanLanguage',
     'titleInStaffLanguage',
     'introInFanLanguage',
@@ -92,7 +95,7 @@ function buildProseSystemInstruction(
 Venue context:
 ${JSON.stringify(context)}
 
-Respond as JSON matching the required schema. "answerInFanLanguage" must be written in the language with code "${languageCode}". "answerInStaffLanguage" must be the same answer written in the language with code "${staffLanguageCode}". Set "grounded" to false if the context did not contain the answer, true otherwise. Keep both answers concise, warm, and practical.`
+Respond as JSON matching the required schema. "questionInStaffLanguage" must be the fan's original question translated into the language with code "${staffLanguageCode}" (translate only — never change what's being asked). "answerInFanLanguage" must be written in the language with code "${languageCode}". "answerInStaffLanguage" must be the same answer written in the language with code "${staffLanguageCode}". Set "grounded" to false if the context did not contain the answer, true otherwise. Keep both answers concise, warm, and practical.`
 }
 
 const VISUAL_QUESTION_GUIDANCE: Record<KnownQuestionKey, string> = {
@@ -117,7 +120,7 @@ function buildVisualSystemInstruction(
 Venue context:
 ${JSON.stringify(context)}
 
-Respond as JSON matching the required schema. Every "InFanLanguage" field must be written in the language with code "${languageCode}". Every "InStaffLanguage" field must be the same content written in the language with code "${staffLanguageCode}". Set "grounded" to false if the context does not contain enough information to answer, true otherwise. Keep steps concise and practical. Never add a fact, number, or detail that is not present in the provided context.`
+Respond as JSON matching the required schema. "questionInStaffLanguage" must be the fan's original question translated into the language with code "${staffLanguageCode}" (translate only — never change what's being asked). Every "InFanLanguage" field must be written in the language with code "${languageCode}". Every "InStaffLanguage" field must be the same content written in the language with code "${staffLanguageCode}". Set "grounded" to false if the context does not contain enough information to answer, true otherwise. Keep steps concise and practical. Never add a fact, number, or detail that is not present in the provided context.`
 }
 
 export async function POST(request: NextRequest) {
@@ -156,6 +159,7 @@ export async function POST(request: NextRequest) {
 
       const result = await model.generateContent(`Fan question: ${body.question}`)
       const parsed = JSON.parse(result.response.text()) as Partial<{
+        questionInStaffLanguage: string
         titleInFanLanguage: string
         titleInStaffLanguage: string
         introInFanLanguage: string
@@ -165,6 +169,7 @@ export async function POST(request: NextRequest) {
       }>
 
       if (
+        typeof parsed.questionInStaffLanguage !== 'string' ||
         typeof parsed.titleInFanLanguage !== 'string' ||
         typeof parsed.titleInStaffLanguage !== 'string' ||
         typeof parsed.introInFanLanguage !== 'string' ||
@@ -194,6 +199,7 @@ export async function POST(request: NextRequest) {
 
       const responseBody: VisualAssistResult = {
         format: 'visual',
+        questionInStaffLanguage: parsed.questionInStaffLanguage,
         titleInFanLanguage: parsed.titleInFanLanguage,
         titleInStaffLanguage: parsed.titleInStaffLanguage,
         introInFanLanguage: parsed.introInFanLanguage,
@@ -212,12 +218,14 @@ export async function POST(request: NextRequest) {
 
     const result = await model.generateContent(`Fan question: ${body.question}`)
     const parsed = JSON.parse(result.response.text()) as Partial<{
+      questionInStaffLanguage: string
       answerInFanLanguage: string
       answerInStaffLanguage: string
       grounded: boolean
     }>
 
     if (
+      typeof parsed.questionInStaffLanguage !== 'string' ||
       typeof parsed.answerInFanLanguage !== 'string' ||
       typeof parsed.answerInStaffLanguage !== 'string' ||
       typeof parsed.grounded !== 'boolean'
@@ -227,6 +235,7 @@ export async function POST(request: NextRequest) {
 
     const responseBody: ProseAssistResult = {
       format: 'prose',
+      questionInStaffLanguage: parsed.questionInStaffLanguage,
       answerInFanLanguage: parsed.answerInFanLanguage,
       answerInStaffLanguage: parsed.answerInStaffLanguage,
       grounded: parsed.grounded,

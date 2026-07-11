@@ -6,6 +6,7 @@ import type { AssistResult, VisualAssistResult } from '@/lib/assist'
 
 const proseResult: AssistResult = {
   format: 'prose',
+  questionInStaffLanguage: 'How do I get there?',
   answerInFanLanguage: 'Prends le train.',
   answerInStaffLanguage: 'Take the train.',
   grounded: true,
@@ -13,6 +14,7 @@ const proseResult: AssistResult = {
 
 const visualResult: VisualAssistResult = {
   format: 'visual',
+  questionInStaffLanguage: 'How do I get there?',
   titleInFanLanguage: 'Llegar a Estadio Azteca',
   titleInStaffLanguage: 'Llegar a Estadio Azteca (staff)',
   introInFanLanguage: 'Toma el Tren Ligero.',

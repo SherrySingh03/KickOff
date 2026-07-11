@@ -20,6 +20,7 @@ describe('assist helpers', () => {
     expect(
       isValidAssistResult({
         format: 'prose',
+        questionInStaffLanguage: '¿Cómo llego?',
         answerInFanLanguage: 'x',
         answerInStaffLanguage: 'y',
         grounded: true,
@@ -31,6 +32,7 @@ describe('assist helpers', () => {
     expect(
       isValidAssistResult({
         format: 'visual',
+        questionInStaffLanguage: '¿Cómo llego?',
         titleInFanLanguage: 'Getting to MetLife Stadium',
         titleInStaffLanguage: 'Getting to MetLife Stadium',
         introInFanLanguage: 'Take the rail line.',
@@ -41,6 +43,17 @@ describe('assist helpers', () => {
         grounded: true,
       })
     ).toBe(true)
+  })
+
+  it('rejects a result missing questionInStaffLanguage', () => {
+    expect(
+      isValidAssistResult({
+        format: 'prose',
+        answerInFanLanguage: 'x',
+        answerInStaffLanguage: 'y',
+        grounded: true,
+      })
+    ).toBe(false)
   })
 
   it('rejects a result with no recognized format', () => {

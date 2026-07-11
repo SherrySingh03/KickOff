@@ -5,6 +5,7 @@ import type { VisualAssistResult } from '@/lib/assist'
 
 const result: VisualAssistResult = {
   format: 'visual',
+  questionInStaffLanguage: 'How do I get there?',
   titleInFanLanguage: 'Getting to MetLife Stadium',
   titleInStaffLanguage: 'Getting to MetLife Stadium (EN)',
   introInFanLanguage: 'Take the rail line, then walk to the gate.',

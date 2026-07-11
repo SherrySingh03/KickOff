@@ -14,6 +14,7 @@ describe('Home', () => {
       ok: true,
       json: async () => ({
         format: 'prose',
+        questionInStaffLanguage: 'How do I get there?',
         answerInFanLanguage: 'Take the train.',
         answerInStaffLanguage: 'Take the train.',
         grounded: true,
