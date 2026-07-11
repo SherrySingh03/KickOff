@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import type { FanPrefs } from '@/types'
+import { useEffect, useState } from 'react'
+import type { FanPrefs, Fixture } from '@/types'
 import { MatchHeader } from './MatchHeader'
 import { PromptChips } from './PromptChips'
 import { ChatInput } from './ChatInput'
@@ -12,6 +12,7 @@ import { askAssistant, type AssistResult } from '@/lib/assist'
 import { getSessionCount, incrementSessionCount } from '@/lib/sessionCounter'
 import { getUiStrings } from '@/i18n/ui-strings'
 import { matchKnownQuestionKey } from '@/lib/knownQuestions'
+import { getFixtures, getFixtureById } from '@/lib/fixtures'
 
 interface HomeProps {
   prefs: FanPrefs
@@ -25,6 +26,19 @@ export function Home({ prefs, onChangeMatch }: HomeProps) {
   const [activeQuestion, setActiveQuestion] = useState<string | null>(null)
   const [sessionCount, setSessionCount] = useState(() => getSessionCount())
   const [showingStaffLanguage, setShowingStaffLanguage] = useState(false)
+  const [fixture, setFixture] = useState<Fixture | undefined>(undefined)
+
+  useEffect(() => {
+    let cancelled = false
+    getFixtures().then((fixtures) => {
+      if (!cancelled) setFixture(getFixtureById(fixtures, prefs.fixtureId))
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [prefs.fixtureId])
+
+  const kickoffISO = fixture?.status === 'upcoming' ? fixture.kickoffISO : undefined
 
   async function handleAsk(question: string) {
     setActiveQuestion(question)
@@ -63,7 +77,7 @@ export function Home({ prefs, onChangeMatch }: HomeProps) {
         <AnswerScreen
           languageCode={prefs.languageCode}
           venueId={prefs.venueId}
-          kickoffISO={prefs.kickoffISO}
+          kickoffISO={kickoffISO}
           question={activeQuestion}
           result={result}
           error={error}
@@ -79,7 +93,7 @@ export function Home({ prefs, onChangeMatch }: HomeProps) {
           <MatchHeader
             venueId={prefs.venueId}
             languageCode={prefs.languageCode}
-            kickoffISO={prefs.kickoffISO}
+            fixture={fixture}
             onChangeMatch={onChangeMatch}
           />
           <PromptChips languageCode={prefs.languageCode} onSelect={handleAsk} />

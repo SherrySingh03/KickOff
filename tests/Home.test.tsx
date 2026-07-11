@@ -3,12 +3,13 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { Home } from '@/components/Home'
 import type { FanPrefs } from '@/types'
 
-const prefs: FanPrefs = { venueId: 'metlife', languageCode: 'en' }
+const prefs: FanPrefs = { venueId: 'metlife', languageCode: 'en', fixtureId: 'metlife:2026-07-19' }
 
 describe('Home', () => {
   let fetchMock: ReturnType<typeof vi.fn>
 
   beforeEach(() => {
+    sessionStorage.clear()
     fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({
@@ -55,7 +56,7 @@ describe('Home', () => {
   })
 
   it('resets the volunteer toggle to fan-language when a new question is asked', async () => {
-    const frPrefs: FanPrefs = { venueId: 'metlife', languageCode: 'fr' }
+    const frPrefs: FanPrefs = { venueId: 'metlife', languageCode: 'fr', fixtureId: 'metlife:2026-07-19' }
     render(<Home prefs={frPrefs} onChangeMatch={() => {}} />)
 
     fireEvent.click(screen.getByText("Comment s'y rendre ?"))
@@ -79,7 +80,7 @@ describe('Home', () => {
   })
 
   it('sends the matching questionKey for a known common question', async () => {
-    const bmoPrefs: FanPrefs = { venueId: 'bmo-field', languageCode: 'en' }
+    const bmoPrefs: FanPrefs = { venueId: 'bmo-field', languageCode: 'en', fixtureId: 'bmo-field:2026-06-22' }
     render(<Home prefs={bmoPrefs} onChangeMatch={() => {}} />)
     fireEvent.click(screen.getByText('How do I get there?'))
     await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
@@ -92,7 +93,7 @@ describe('Home', () => {
   })
 
   it('sends no questionKey for a free-typed question that matches none of the 4 known ones', async () => {
-    const bmoPrefs: FanPrefs = { venueId: 'bmo-field', languageCode: 'en' }
+    const bmoPrefs: FanPrefs = { venueId: 'bmo-field', languageCode: 'en', fixtureId: 'bmo-field:2026-06-22' }
     render(<Home prefs={bmoPrefs} onChangeMatch={() => {}} />)
     const input = screen.getByPlaceholderText('Ask anything about today...')
     fireEvent.change(input, { target: { value: 'Is there a cash machine nearby?' } })

@@ -6,13 +6,15 @@ import { getVenue } from '@/lib/venueLookup'
 import { computeLeaveBy, computeMatchCountdown, computeTypicalArrivalAdvice } from '@/lib/timing'
 import { getUiStrings, formatUiString } from '@/i18n/ui-strings'
 import { getWeather, type WeatherResult } from '@/lib/weather'
+import { formatRoundLabel } from '@/lib/roundLabels'
 import { Icon, type IconName } from './Icon'
 import type { WeatherCondition } from '@/app/api/weather/route'
+import type { Fixture } from '@/types'
 
 interface MatchHeaderProps {
   venueId: string
   languageCode: string
-  kickoffISO?: string
+  fixture: Fixture | undefined
   onChangeMatch: () => void
 }
 
@@ -41,11 +43,17 @@ function weatherLabel(condition: WeatherCondition, strings: ReturnType<typeof ge
   return labels[condition]
 }
 
-export function MatchHeader({ venueId, languageCode, kickoffISO, onChangeMatch }: MatchHeaderProps) {
+export function MatchHeader({ venueId, languageCode, fixture, onChangeMatch }: MatchHeaderProps) {
   const venue = getVenue(venueId)
+  const isUpcoming = fixture?.status === 'upcoming'
+  const kickoffISO = isUpcoming ? fixture.kickoffISO : undefined
   const [weather, setWeather] = useState<WeatherResult | undefined>(undefined)
 
   useEffect(() => {
+    if (!isUpcoming) {
+      setWeather(undefined)
+      return
+    }
     let cancelled = false
     getWeather(venueId).then((result) => {
       if (!cancelled) setWeather(result)
@@ -53,7 +61,7 @@ export function MatchHeader({ venueId, languageCode, kickoffISO, onChangeMatch }
     return () => {
       cancelled = true
     }
-  }, [venueId])
+  }, [venueId, isUpcoming])
 
   if (!venue) return null
 
@@ -65,6 +73,9 @@ export function MatchHeader({ venueId, languageCode, kickoffISO, onChangeMatch }
   const formatTime = (iso: string) =>
     new Date(iso).toLocaleTimeString(languageCode, { hour: 'numeric', minute: '2-digit' })
 
+  const team1 = fixture ? (fixture.team1IsTbd ? strings.fixtureTbdLabel : fixture.team1) : undefined
+  const team2 = fixture ? (fixture.team2IsTbd ? strings.fixtureTbdLabel : fixture.team2) : undefined
+
   return (
     <section aria-labelledby="match-header-heading" className="overflow-hidden rounded-2xl bg-ink">
       <div className="px-5 py-4">
@@ -73,12 +84,26 @@ export function MatchHeader({ venueId, languageCode, kickoffISO, onChangeMatch }
             {formatUiString(strings.matchDayEyebrow, { hours: countdown.hours, minutes: countdown.minutes })}
           </p>
         )}
+        {fixture && fixture.status === 'past' && (
+          <p className="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-on-dark-muted">
+            {strings.pastMatchBadgeLabel} ·{' '}
+            {new Date(fixture.kickoffISO).toLocaleDateString(languageCode, { month: 'long', day: 'numeric' })}
+          </p>
+        )}
         <div className="flex items-start justify-between gap-3">
           <div>
+            {fixture && (
+              <p className="text-sm font-medium text-on-dark-tint">
+                {team1} {strings.fixtureVsSeparator} {team2}
+              </p>
+            )}
             <h1 id="match-header-heading" className="text-xl font-semibold text-on-dark">
               {venue.name}
             </h1>
-            <p className="text-sm text-on-dark-muted">{venue.city}</p>
+            <p className="text-sm text-on-dark-muted">
+              {venue.city}
+              {fixture && ` · ${formatRoundLabel(fixture.round, strings)}`}
+            </p>
           </div>
           <button
             type="button"
