@@ -29,6 +29,7 @@ export type IconName =
   | 'map'
   | 'arrowBack'
   | 'edit'
+  | 'helpingHand'
 
 interface IconProps {
   name: IconName
@@ -212,6 +213,13 @@ const paths: Record<IconName, JSX.Element> = {
     <>
       <path d="M4 20h4L18.5 9.5a2 2 0 0 0 0-2.83l-1.17-1.17a2 2 0 0 0-2.83 0L4 15v5Z" />
       <path d="M13.5 6.5 17.5 10.5" />
+    </>
+  ),
+  helpingHand: (
+    <>
+      <path d="M4 14.5c0-1.4 1.1-2.5 2.5-2.5H11l3.5 1.75a1.25 1.25 0 0 1-1.1 2.25L10 15" />
+      <path d="M4 14.5V20M10 15h4.25c.9 0 1.75-.5 2.25-1.25l2-3a1.25 1.25 0 0 0-1.9-1.6L14 11.5" />
+      <path d="M12.5 4.5c1-1.2 2.8-1.2 3.5.2.7-1.4 2.5-1.4 3.5-.2 1 1.2.6 2.7-.5 3.8l-3 2.8-3-2.8c-1.1-1.1-1.5-2.6-.5-3.8Z" />
     </>
   ),
 }

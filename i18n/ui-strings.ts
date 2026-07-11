@@ -68,6 +68,13 @@ export interface UiStrings {
   semiFinalLabel: string
   thirdPlaceMatchLabel: string
   finalLabel: string
+  volunteerModeBannerTitle: string
+  volunteerModeBannerSubtitle: string
+  volunteerModeQuestionLabel: string
+  volunteerModeAnswerLabel: string
+  volunteerModeFooterCaption: string
+  volunteerModeExitLabel: string
+  volunteerModeSpeakerAriaLabel: string
 }
 
 const en: UiStrings = {
@@ -140,6 +147,13 @@ const en: UiStrings = {
   semiFinalLabel: 'Semi-final',
   thirdPlaceMatchLabel: 'Match for third place',
   finalLabel: 'Final',
+  volunteerModeBannerTitle: 'Please help this fan',
+  volunteerModeBannerSubtitle: 'They speak {fanLanguage} · shown to you in {staffLanguage}',
+  volunteerModeQuestionLabel: 'The question',
+  volunteerModeAnswerLabel: 'The answer',
+  volunteerModeFooterCaption: 'VOLUNTEER HOLD-UP MODE',
+  volunteerModeExitLabel: 'Return to {language}',
+  volunteerModeSpeakerAriaLabel: 'Read the question aloud',
 }
 
 const es: UiStrings = {
@@ -213,6 +227,13 @@ const es: UiStrings = {
   semiFinalLabel: 'Semifinal',
   thirdPlaceMatchLabel: 'Partido por el tercer puesto',
   finalLabel: 'Final',
+  volunteerModeBannerTitle: 'Por favor, ayuda a este aficionado',
+  volunteerModeBannerSubtitle: 'Hablan {fanLanguage} · Mostrado en {staffLanguage}',
+  volunteerModeQuestionLabel: 'La pregunta',
+  volunteerModeAnswerLabel: 'La respuesta',
+  volunteerModeFooterCaption: 'MODO DE AYUDA A VOLUNTARIOS',
+  volunteerModeExitLabel: 'Volver a {language}',
+  volunteerModeSpeakerAriaLabel: 'Leer la pregunta en voz alta',
 }
 
 const pt: UiStrings = {
@@ -286,6 +307,13 @@ const pt: UiStrings = {
   semiFinalLabel: 'Semifinal',
   thirdPlaceMatchLabel: 'Disputa pelo terceiro lugar',
   finalLabel: 'Final',
+  volunteerModeBannerTitle: 'Por favor, ajude este torcedor',
+  volunteerModeBannerSubtitle: 'Eles falam {fanLanguage} · Mostrado em {staffLanguage}',
+  volunteerModeQuestionLabel: 'A pergunta',
+  volunteerModeAnswerLabel: 'A resposta',
+  volunteerModeFooterCaption: 'MODO DE AJUDA AO VOLUNTÁRIO',
+  volunteerModeExitLabel: 'Voltar para {language}',
+  volunteerModeSpeakerAriaLabel: 'Ler a pergunta em voz alta',
 }
 
 const fr: UiStrings = {
@@ -359,6 +387,13 @@ const fr: UiStrings = {
   semiFinalLabel: 'Demi-finale',
   thirdPlaceMatchLabel: 'Match pour la troisième place',
   finalLabel: 'Finale',
+  volunteerModeBannerTitle: "Merci d'aider ce supporter",
+  volunteerModeBannerSubtitle: 'Il/elle parle {fanLanguage} · Affiché en {staffLanguage}',
+  volunteerModeQuestionLabel: 'La question',
+  volunteerModeAnswerLabel: 'La réponse',
+  volunteerModeFooterCaption: 'MODE AIDE BÉNÉVOLE',
+  volunteerModeExitLabel: 'Retour au {language}',
+  volunteerModeSpeakerAriaLabel: 'À voix haute la question',
 }
 
 const ar: UiStrings = {
@@ -432,6 +467,13 @@ const ar: UiStrings = {
   semiFinalLabel: 'نصف النهائي',
   thirdPlaceMatchLabel: 'مباراة تحديد المركز الثالث',
   finalLabel: 'النهائي',
+  volunteerModeBannerTitle: 'يرجى مساعدة هذا المشجع',
+  volunteerModeBannerSubtitle: 'يتحدث {fanLanguage} · معروض لك بلغة {staffLanguage}',
+  volunteerModeQuestionLabel: 'السؤال',
+  volunteerModeAnswerLabel: 'الإجابة',
+  volunteerModeFooterCaption: 'وضع مساعدة المتطوع',
+  volunteerModeExitLabel: 'العودة إلى {language}',
+  volunteerModeSpeakerAriaLabel: 'قراءة السؤال بصوت عالٍ',
 }
 
 const de: UiStrings = {
@@ -505,6 +547,13 @@ const de: UiStrings = {
   semiFinalLabel: 'Halbfinale',
   thirdPlaceMatchLabel: 'Spiel um Platz drei',
   finalLabel: 'Finale',
+  volunteerModeBannerTitle: 'Bitte hilf diesem Fan',
+  volunteerModeBannerSubtitle: 'Spricht {fanLanguage} · Dir angezeigt auf {staffLanguage}',
+  volunteerModeQuestionLabel: 'Die Frage',
+  volunteerModeAnswerLabel: 'Die Antwort',
+  volunteerModeFooterCaption: 'FREIWILLIGEN-MODUS',
+  volunteerModeExitLabel: 'Zurück zu {language}',
+  volunteerModeSpeakerAriaLabel: 'Frage vorlesen',
 }
 
 const ja: UiStrings = {
@@ -577,6 +626,13 @@ const ja: UiStrings = {
   semiFinalLabel: '準決勝',
   thirdPlaceMatchLabel: '3位決定戦',
   finalLabel: '決勝',
+  volunteerModeBannerTitle: 'このファンを助けてください',
+  volunteerModeBannerSubtitle: '{fanLanguage}を話します · {staffLanguage}で表示されています',
+  volunteerModeQuestionLabel: '質問',
+  volunteerModeAnswerLabel: '回答',
+  volunteerModeFooterCaption: 'ボランティア提示モード',
+  volunteerModeExitLabel: '{language}に戻る',
+  volunteerModeSpeakerAriaLabel: '質問を読み上げる',
 }
 
 const ko: UiStrings = {
@@ -649,6 +705,13 @@ const ko: UiStrings = {
   semiFinalLabel: '준결승',
   thirdPlaceMatchLabel: '3위 결정전',
   finalLabel: '결승',
+  volunteerModeBannerTitle: '이 팬을 도와주세요',
+  volunteerModeBannerSubtitle: '{fanLanguage}를 사용합니다 · {staffLanguage}로 표시됨',
+  volunteerModeQuestionLabel: '질문',
+  volunteerModeAnswerLabel: '답변',
+  volunteerModeFooterCaption: '자원봉사자 도움 모드',
+  volunteerModeExitLabel: '{language}로 돌아가기',
+  volunteerModeSpeakerAriaLabel: '질문을 소리 내어 읽기',
 }
 
 export const uiStrings: Record<string, UiStrings> = { en, es, pt, fr, ar, de, ja, ko }
