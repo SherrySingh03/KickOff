@@ -2,10 +2,17 @@ import { describe, it, expect } from 'vitest'
 import { venues } from '@/data/venues'
 
 describe('venues', () => {
-  it('has exactly 3 starter venues, one per host country', () => {
-    expect(venues).toHaveLength(3)
-    const countries = venues.map((v) => v.country).sort()
-    expect(countries).toEqual(['Canada', 'Mexico', 'USA'])
+  it('has the 3 original venues plus the 3 venues with upcoming 2026 fixtures', () => {
+    expect(venues).toHaveLength(6)
+    const ids = venues.map((v) => v.id).sort()
+    expect(ids).toEqual([
+      'att-stadium',
+      'azteca',
+      'bmo-field',
+      'hard-rock-stadium',
+      'mercedes-benz-stadium',
+      'metlife',
+    ])
   })
 
   it('every venue cites at least one https source for its real data', () => {

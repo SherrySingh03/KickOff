@@ -206,4 +206,274 @@ export const venues: Venue[] = [
     modeled: true,
     sources: ['https://www.bmofield.com/plan-your-visit/direction-parking', 'https://www.bmofield.com/accessibility'],
   },
+  {
+    id: 'att-stadium',
+    name: 'AT&T Stadium',
+    city: 'Arlington, Texas',
+    country: 'USA',
+    lat: 32.7478,
+    lng: -97.0928,
+    parking: {
+      available: true,
+      note:
+        'About 12,000 parking spaces across 15 numbered lots at the stadium itself, plus additional lettered lots near the Globe Life Field/Rangers ballpark complex used on event days. RV parking is available in Silver Lot 14. For the 2026 FIFA World Cup specifically, stadium parking is being sold in advance through JustPark rather than at the gate — arrive with a prepaid pass.',
+    },
+    transit: [
+      {
+        mode: 'rail',
+        label: 'Trinity Railway Express (TRE) to CentrePort/DFW Airport Station',
+        fromPoint: 'Dallas Victory Station or Fort Worth Central Station',
+        toPoint: 'CentrePort/DFW Airport Station',
+        rideDurationMin: 90,
+        note:
+          'The official World Cup host-committee guidance says to expect roughly 1.5 hours of travel time from downtown Dallas or Fort Worth to CentrePort/DFW Airport Station, the closest rail stop to the stadium. Trains run for several hours before kickoff, with the last train departing about 3 hours after the match ends.',
+      },
+      {
+        mode: 'shuttle',
+        label: 'Complimentary match-day shuttle from CentrePort',
+        fromPoint: 'CentrePort/DFW Airport Station bus hub',
+        toPoint: 'AT&T Stadium',
+        note:
+          'Free charter buses run from the CentrePort rail hub starting about 5 hours before kickoff and continuing for a few hours after the match; a valid match ticket is required, plus about a 10-minute walk to the stadium from the drop-off point.',
+      },
+    ],
+    gates: [
+      {
+        id: 'entry-a',
+        label: 'Entry A (northwest corner, elevator access)',
+        lat: 32.7478,
+        lng: -97.0928,
+        note:
+          'Named entry serving all guests, nearest the north-side ADA drop-off zone in Lot 1 (Randol Mill Road). No gate-specific coordinates are published, so this uses the stadium\'s overall location.',
+      },
+    ],
+    prohibitedItems: [
+      'Backpacks (even small ones)',
+      'Purses/bags/containers larger than a small clutch',
+      'Coolers, briefcases, camera bags, cinch bags, luggage, computer bags, binocular cases, seat cushions',
+      'Outside food and drink',
+      'Weapons of any kind, including firearms and knives',
+      'Hard-sided or reusable water bottles',
+    ],
+    permittedNotes: [
+      'Clear plastic/vinyl/PVC tote bag up to 12"x6"x12"',
+      'Small clutch/wristlet purse (clear or not) up to 4.5"x6.5", with or without a strap',
+      'One-gallon clear resealable plastic freezer bag',
+      'One soft, factory-sealed, disposable 20oz (590ml) plastic water bottle per person — a FIFA World Cup 2026 rule applying at all US/Canada venues',
+    ],
+    accessibility: [
+      'Wheelchair and companion seating on all stadium levels',
+      'ADA passenger drop-off/pick-up zones at north-side Lot 1 (Randol Mill Road) and south-side Lot 6 (Cowboys Way)',
+      'Power-assisted entry doors and public elevators at Entries A, E, F, and K',
+      'Sensory rooms for overstimulated guests (the stadium\'s own pages differ on the exact count, published as either three or six)',
+      'Mobile assisted-listening captioning, plus handheld English/Spanish play-by-play devices at Guest Services booths',
+    ],
+    timingGuidance: {
+      arriveMinutesBefore: 120,
+      postMatchNote:
+        'The TRE\'s last train departs about 3 hours after the match ends, and the complimentary stadium shuttle keeps running for a couple of hours after the final whistle as well.',
+    },
+    amenities: [
+      {
+        type: 'firstaid',
+        label: 'Medical Stations',
+        note: 'Five medical locations throughout the facility, staffed by EMTs with defibrillators on hand.',
+      },
+      {
+        type: 'accessibility',
+        label: 'Guest Services Booths',
+        note:
+          'Booths on the concourse behind Sections 219, 244, 420, and 451 help with directions, lost and found, and disability accommodations.',
+      },
+    ],
+    typicalArrival: { heaviestStartMinutesBefore: 90, heaviestEndMinutesBefore: 30 },
+    modeled: true,
+    sources: [
+      'https://attstadium.com/stadium-info/parking/',
+      'https://attstadium.com/stadium-info/bags/',
+      'https://attstadium.com/stadium-info/a-to-z-guide/',
+      'https://attstadium.com/stadium-info/accessibility/',
+      'https://www.dallasfwc26.com/dallas-2026/getting-around/',
+      'https://ridetrinitymetro.org/thecup/',
+    ],
+  },
+  {
+    id: 'mercedes-benz-stadium',
+    name: 'Mercedes-Benz Stadium',
+    city: 'Atlanta, Georgia',
+    country: 'USA',
+    lat: 33.7554,
+    lng: -84.4,
+    parking: {
+      available: true,
+      note:
+        'Official event parking is cashless and sold in advance through the stadium\'s own portal, covering 11 official lots including the Red Deck and Silver Deck of the Georgia World Congress Center. The official site directs fans to the live portal for current World Cup pricing rather than publishing fixed rates.',
+    },
+    transit: [
+      {
+        mode: 'rail',
+        label: 'MARTA Rail (Blue/Green Line) to Vine City or SEC District Station',
+        fromPoint: 'Five Points / Downtown Atlanta',
+        toPoint: 'Vine City Station or SEC District Station',
+        note:
+          'MARTA\'s own stadium page identifies Vine City and SEC District (formerly the Georgia Dome/CNN Center stop) as the stations used for stadium events, with extra staff on event days and a covered pedestrian bridge connecting the Vine City exit to the stadium.',
+      },
+      {
+        mode: 'rideshare',
+        label: 'Rideshare pickup/drop-off',
+        fromPoint: 'Designated rideshare zone',
+        toPoint: 'Stadium gates',
+        note:
+          'Official zones: Zone 1 (GWCC Bus Lane C, Northside Drive) for guests exiting Gate 1, and Zone 2 (Broad St between Trinity and Mitchell) for guests exiting Gates 2–4 — both about a 10-minute walk to the gates.',
+      },
+    ],
+    gates: [
+      {
+        id: 'gate-1',
+        label: 'Gate 1 (off Northside Drive, ADA accessible)',
+        lat: 33.7554,
+        lng: -84.4,
+        note:
+          'Listed on the official Fan Guidelines page as an ADA-accessible entry point. No gate-specific coordinates are published, so this uses the stadium\'s overall location.',
+      },
+    ],
+    prohibitedItems: [
+      "Bags that don't meet the clear-bag policy (clear plastic/vinyl/PVC, max 12in x 6in x 12in)",
+      'Bottles, cans, glass, and other outside beverage containers',
+      'Cameras with a lens exceeding 6 inches, or non-compliant camera bags',
+      'Chairs, booster seats, stools, or other seating devices',
+      'Strollers — specifically not permitted for the FIFA World Cup 26 semi-final per the official event page',
+    ],
+    permittedNotes: [
+      'Clear bags (plastic/vinyl/PVC) up to 12in x 6in x 12in, including clear backpacks/fanny packs/cinch bags; one-gallon clear freezer bags are allowed',
+      'One small non-clear bag up to 4.5in x 6.5in in addition to a clear bag',
+      'Stadium recommends not bringing a bag at all for the fastest entry',
+    ],
+    accessibility: [
+      'Wheelchair and companion accessible seating at every level',
+      'Sensory Room (KultureCity partnership) on the 100-level concourse at Section 133 — adjustable lighting, bubble walls, and tactile items, first-come first-served in 15-minute increments',
+      'Complimentary sensory kits (noise-reducing headphones, fidget items) available at Guest Services Centers',
+      'Mobility Ambassadors provide wheelchair escort service from entry to seat and back',
+      'Complimentary assistive listening devices at Guest Services near Sections 116 and 244',
+    ],
+    timingGuidance: {
+      arriveMinutesBefore: 180,
+      postMatchNote:
+        'MARTA has historically added personnel and extra trains at Vine City and SEC District station for major stadium events, though no schedule specific to this match was published at research time.',
+    },
+    amenities: [
+      {
+        type: 'accessibility',
+        label: 'Sensory Room',
+        note: 'KultureCity-partnered sensory room at Section 133; first-come, first-served in 15-minute increments.',
+      },
+      {
+        type: 'firstaid',
+        label: 'First Aid Stations',
+        note:
+          'Three locations: 100 Concourse Section 133, 200 Concourse Section 243, 300 Concourse Section 345. Medical assistance line: (470) 341-5020.',
+      },
+    ],
+    typicalArrival: { heaviestStartMinutesBefore: 90, heaviestEndMinutesBefore: 30 },
+    modeled: true,
+    sources: [
+      'https://www.mercedesbenzstadium.com/guidelines',
+      'https://www.mercedesbenzstadium.com/a-to-z-guide',
+      'https://www.mercedesbenzstadium.com/parking-and-transportation',
+      'https://www.mercedesbenzstadium.com/accessibility',
+      'https://www.mercedesbenzstadium.com/events/fifa-world-cup-26-tm---semi-final',
+      'https://itsmarta.com/mercedes-benz-stadium.aspx',
+    ],
+  },
+  {
+    id: 'hard-rock-stadium',
+    name: 'Hard Rock Stadium',
+    city: 'Miami Gardens, Florida',
+    country: 'USA',
+    lat: 25.9581,
+    lng: -80.2389,
+    parking: {
+      available: true,
+      note:
+        'Official stadium parking is cashless and reservation-based, sold via Ticketmaster/the official vendor in color-coded lots. For FIFA World Cup 2026 matches, parking must be pre-purchased through FIFA\'s official channels rather than bought at the gate.',
+    },
+    transit: [
+      {
+        mode: 'bus',
+        label: 'Metrorail to Earlington Heights, then Metrobus Route 297 (Hard Rock Stadium Express)',
+        fromPoint: 'Earlington Heights Metrorail Station',
+        toPoint: 'Hard Rock Stadium',
+        note:
+          'Miami-Dade County runs this limited-stop express bus timed to games: the first bus arrives at the stadium 2 hours before kickoff, running every 15 minutes; afterward, buses run southbound only back toward Earlington Heights.',
+      },
+      {
+        mode: 'shuttle',
+        label: 'Miami Game Day Express (official free FIFA World Cup 2026 shuttle)',
+        fromPoint:
+          'Four official hubs: Seminole Hard Rock Hotel & Casino (Hollywood), Golden Glades Multimodal Transit Center, Calder Casino (Miami Gardens), and the Aventura Brightline Station',
+        toPoint: 'Hard Rock Stadium',
+        note:
+          'Free, roundtrip, first-come-first-served for verified match ticket holders. The first shuttle departs each hub 3.5 hours before kickoff; return service begins immediately after the final whistle and continues for about 2 hours.',
+      },
+    ],
+    gates: [
+      {
+        id: 'gate-1a',
+        label: 'Gate 1A',
+        lat: 25.9581,
+        lng: -80.2389,
+        note:
+          'Named entrance referenced in the official ADA parking policy as a check-in point for accessible parking. No gate-specific coordinates are published, so this uses the stadium\'s overall location.',
+      },
+    ],
+    prohibitedItems: [
+      'Bags exceeding 12"x6"x12" that are not clear plastic/vinyl/PVC',
+      'Non-clear small bags/clutches larger than 4.5"x6.5"',
+      'Backpacks, oversized purses, laptop bags, duffel bags, camera cases, coolers',
+      'Outside food and drink',
+      'Smoking and vaping — strictly prohibited inside the venue per World Cup game-day guidance',
+    ],
+    permittedNotes: [
+      'One clear plastic, vinyl, or PVC bag no larger than 12"x6"x12", or one one-gallon clear ziplock bag',
+      'One small clutch/fanny pack no larger than 4.5"x6.5" (does not need to be clear)',
+      'Factory-sealed plastic water bottles of 20oz or less',
+      'Guests with non-compliant bags can use paid bag check near Gates 3, 5, 8, and 14',
+    ],
+    accessibility: [
+      'Wheelchair-accessible and ambulatory seating published across numerous sections at every level',
+      'Sensory Room (Dan Marino Foundation and Bose Corporation partnership) at Section 153 — private, air-conditioned quiet space with padded floor/walls and noise-canceling headsets',
+      'Nursing Room at Section 153 with private seating, changing table, and vanity sink',
+      'Wheelchair escorts available from stadium gates to seating from gate-opening through about 30 minutes after the event ends',
+      'Hearing amplification devices available at Guest Experience Headquarters with photo ID deposit',
+    ],
+    timingGuidance: {
+      arriveMinutesBefore: 180,
+      postMatchNote:
+        'The free Miami Game Day Express shuttle return service begins immediately after the final whistle and runs for about 2 hours; Metrobus Route 297 also runs back toward Earlington Heights after the match.',
+    },
+    amenities: [
+      {
+        type: 'accessibility',
+        label: 'Sensory Room',
+        note:
+          'Quiet, air-conditioned sensory room at Section 153 for guests with sensory sensitivities, made possible by the Dan Marino Foundation and Bose Corporation.',
+      },
+      {
+        type: 'firstaid',
+        label: 'First Aid Stations',
+        note:
+          'Published locations at Sections 104, 218, and 346; guests can also text (305) 623-6400 describing their issue and location.',
+      },
+    ],
+    typicalArrival: { heaviestStartMinutesBefore: 240, heaviestEndMinutesBefore: 120 },
+    modeled: true,
+    sources: [
+      'https://www.hardrockstadium.com/stadium-policy/',
+      'https://www.hardrockstadium.com/parking/',
+      'https://www.hardrockstadium.com/accessibility/',
+      'https://www.hardrockstadium.com/faq-items/ada-accessible-parking/',
+      'https://www.miamidade.gov/global/news-item.page?Mduid_news=news1509393998431105',
+      'https://miamifwc26.com/miami-game-day-express-shuttle/',
+    ],
+  },
 ]

@@ -11,7 +11,15 @@ A multilingual match-day companion for international fans attending matches at a
 
 ## Scope rationale
 
-This build goes deep on 3 venues — one per host country (MetLife Stadium, USA; Estadio Azteca, Mexico; BMO Field, Canada) — rather than shallow coverage of all 16. Each venue's transit, parking, prohibited-items, and accessibility data is individually researched and cited (see "Data sources" below). `data/venues.ts` is typed so venues 4+ are pure appends, never a refactor, when the tournament coverage expands later.
+This build supports 6 venues: the original 3 (one per host country — MetLife Stadium, USA; Estadio Azteca, Mexico; BMO Field, Canada) plus the 3 venues that still have an upcoming fixture as of this writing (AT&T Stadium, Mercedes-Benz Stadium, Hard Rock Stadium — all hosting knockout-stage matches). Venues whose fixtures have all concluded stay supported with their existing data rather than being removed. Each venue's transit, parking, prohibited-items, and accessibility data is individually researched and cited (see "Data sources" below). `data/venues.ts` is typed so the remaining venues are pure appends, never a refactor, if coverage expands further.
+
+## Match selection & timing
+
+Onboarding is fixture-first: a fan picks their match, not their stadium — the venue is derived from it. Fixture and stadium data comes from `openfootball/worldcup.json` (public domain, no API key — see `app/api/fixtures/route.ts`), which lists real 2026 World Cup matches by date, time (with UTC offset), teams, and host city. `lib/fixtureData.ts` resolves each match's host-city string to one of our supported venues by cross-referencing the stadiums dataset's own city field against our real stadium names — never a hand-typed guess — and throws loudly if a stadium is renamed or missing rather than silently returning no fixtures for that venue.
+
+A fixture's status (`upcoming` vs `past`) is derived from its real kickoff instant compared to now, computed in one place (`getFixtureStatus`). Past fixtures are the normal case at this point in the tournament, not an edge case — Setup's picker shows them grouped and clearly labeled rather than hidden. For a past fixture, the entire time-sensitive band (countdown, leave-by, gates time, weather, typical-arrival) is suppressed; everything date-independent (venue guide, transit, accessibility, grounded Q&A) still works normally.
+
+Knockout-stage fixtures reference undetermined teams as placeholder codes (e.g. `"W101"` — winner of match 101) until the prior round resolves. These are never shown to a fan as a raw code; they render as a translated "TBD" label.
 
 ## Setup
 
@@ -32,13 +40,14 @@ Run tests: `npm run test`. Build: `npm run build`.
 
 ## Data sources & disclosed assumptions
 
-Every venue's `sources` array in `data/venues.ts` links to the page(s) the transit, parking, bag-policy, and accessibility facts came from. All three venues are marked `modeled: true` because the following specific fields are reasonable approximations rather than literally published figures:
+Every venue's `sources` array in `data/venues.ts` links to the page(s) the transit, parking, bag-policy, and accessibility facts came from. All six venues are marked `modeled: true` because the following specific fields are reasonable approximations rather than literally published figures:
 
-- **`timingGuidance.arriveMinutesBefore`** for all three venues — a synthesized recommended arrival buffer, not a single published "arrive by" instruction.
-- **Gate coordinates** (`gates[].lat/lng`) for all three venues — approximated near the stadium's known location, since exact per-gate GPS pins weren't available in the sourced pages.
-- **`transit[].rideDurationMin`** for MetLife's rail option — this is not a new estimate, it's the same "roughly 10 minutes" figure already stated in that option's `note`, pulled into a structured field so the visual answer UI (see `docs/superpowers/specs/2026-07-10-visual-answer-ui-design.md`) can cite it without re-parsing prose.
+- **`timingGuidance.arriveMinutesBefore`** for all venues except Mercedes-Benz Stadium — a synthesized recommended arrival buffer, not a single published "arrive by" instruction. Mercedes-Benz Stadium's is a genuinely sourced fact: its official FIFA World Cup 26 semi-final event page states gates open at 12:00 PM for a 3:00 PM kickoff.
+- **Gate coordinates** (`gates[].lat/lng`) for all venues — approximated near the stadium's known location, since exact per-gate GPS pins weren't published anywhere findable, official or otherwise.
+- **`transit[].rideDurationMin`** for MetLife's rail option and AT&T Stadium's Trinity Railway Express leg — both are real published durations ("roughly 10 minutes" and "approximately 1.5 hours" respectively), pulled into a structured field so the visual answer UI can cite them without re-parsing prose.
+- **`typicalArrival`** for all six venues — no venue publishes a crowd-arrival curve; these are reasonable synthesized estimates.
 
-The prohibited-items lists reflect each venue's published **bag policy** specifically (MetLife, BMO Field) or a fuller published list (Estadio Azteca); they are not guaranteed to be an exhaustive banned-item list. Reconfirm against each venue's live policy page before relying on it for an actual visit.
+The prohibited-items lists reflect each venue's published **bag policy**; they are not guaranteed to be an exhaustive banned-item list. Reconfirm against each venue's live policy page before relying on it for an actual visit. For the three new venues specifically, a few researched facts came from third-party aggregators rather than the stadium's own site (flagged inline in that field's `note`, e.g. AT&T Stadium's sensory-room count, where the stadium's own pages disagree with each other) — these are disclosed as lower-confidence rather than presented as equally authoritative.
 
 ## Content Security Policy
 
@@ -50,10 +59,10 @@ CSP is enforced in `middleware.ts` (per-request nonce + `strict-dynamic`) on eve
 
 ## Trademark note
 
-KickOff is a generic name. The app never displays "FIFA," "World Cup," official logos, team crests, or trophy imagery. Stadium names (MetLife Stadium, Estadio Azteca, BMO Field) are used only as real-world place names necessary for navigation — the same way a maps app would show them — not as tournament branding.
+KickOff is a generic name. The app never displays "FIFA," "World Cup," official logos, team crests, or trophy imagery. Stadium names and real team/country names (e.g. "Mexico vs South Africa") are used only as real-world facts necessary for navigation and identifying a fan's match — the same way a maps or sports-schedule app would show them — not as tournament branding.
 
 ## Future improvements
 
-- Add venues 4–16 by appending to `data/venues.ts` (already typed for this).
+- Add the remaining venues by appending to `data/venues.ts` (already typed for this) once they have fixtures worth supporting again, or on a broader decision to cover all 16 regardless of fixture status.
 - Incorporate free transit GTFS-realtime feeds where available, instead of static notes.
 - Voice input for the chat box.
