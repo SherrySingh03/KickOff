@@ -52,5 +52,17 @@ export interface Language {
 export interface FanPrefs {
   venueId: string
   languageCode: string
-  kickoffISO?: string
+  fixtureId: string
+}
+
+export interface Fixture {
+  fixtureId: string
+  venueId: string
+  round: string
+  team1: string
+  team2: string
+  team1IsTbd: boolean
+  team2IsTbd: boolean
+  kickoffISO: string
+  status: 'upcoming' | 'past'
 }
