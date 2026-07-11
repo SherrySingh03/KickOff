@@ -57,6 +57,20 @@ export interface UiStrings {
   venueMapAriaLabel: string
   answerFooterHint: string
   changeMatchLabel: string
+  ariaFixtureGroup: string
+  setupUpcomingSectionLabel: string
+  setupPastSectionLabel: string
+  fixtureTbdLabel: string
+  fixtureVsSeparator: string
+  pastMatchBadgeLabel: string
+  fixtureUnavailableLabel: string
+  matchdayLabel: string
+  roundOf32Label: string
+  roundOf16Label: string
+  quarterFinalLabel: string
+  semiFinalLabel: string
+  thirdPlaceMatchLabel: string
+  finalLabel: string
 }
 
 const en: UiStrings = {
@@ -118,6 +132,20 @@ const en: UiStrings = {
   venueMapAriaLabel: 'Map of {venue} and nearby transit points',
   answerFooterHint: 'ANSWER · TAP THE DARK BAR TO FLIP →',
   changeMatchLabel: 'Change match or language',
+  ariaFixtureGroup: 'Match',
+  setupUpcomingSectionLabel: 'Upcoming',
+  setupPastSectionLabel: 'Past',
+  fixtureTbdLabel: 'TBD',
+  fixtureVsSeparator: 'vs',
+  pastMatchBadgeLabel: 'Played',
+  fixtureUnavailableLabel: 'Match details unavailable',
+  matchdayLabel: 'Matchday {n}',
+  roundOf32Label: 'Round of 32',
+  roundOf16Label: 'Round of 16',
+  quarterFinalLabel: 'Quarter-final',
+  semiFinalLabel: 'Semi-final',
+  thirdPlaceMatchLabel: 'Match for third place',
+  finalLabel: 'Final',
 }
 
 const es: UiStrings = {
@@ -180,6 +208,20 @@ const es: UiStrings = {
   venueMapAriaLabel: 'Mapa de {venue} y puntos de transporte cercanos',
   answerFooterHint: 'RESPUESTA · TOCA LA BARRA OSCURA PARA CAMBIAR →',
   changeMatchLabel: 'Cambiar partido o idioma',
+  ariaFixtureGroup: 'Partido',
+  setupUpcomingSectionLabel: 'Próximos',
+  setupPastSectionLabel: 'Pasados',
+  fixtureTbdLabel: 'Por determinar',
+  fixtureVsSeparator: 'vs',
+  pastMatchBadgeLabel: 'Jugado',
+  fixtureUnavailableLabel: 'Detalles del partido no disponibles',
+  matchdayLabel: 'Jornada {n}',
+  roundOf32Label: 'Dieciseisavos de final',
+  roundOf16Label: 'Octavos de final',
+  quarterFinalLabel: 'Cuartos de final',
+  semiFinalLabel: 'Semifinal',
+  thirdPlaceMatchLabel: 'Partido por el tercer puesto',
+  finalLabel: 'Final',
 }
 
 const pt: UiStrings = {
@@ -242,6 +284,20 @@ const pt: UiStrings = {
   venueMapAriaLabel: 'Mapa de {venue} e pontos de transporte próximos',
   answerFooterHint: 'RESPOSTA · TOQUE NA BARRA ESCURA PARA ALTERNAR →',
   changeMatchLabel: 'Alterar partida ou idioma',
+  ariaFixtureGroup: 'Partida',
+  setupUpcomingSectionLabel: 'Próximas',
+  setupPastSectionLabel: 'Passadas',
+  fixtureTbdLabel: 'A definir',
+  fixtureVsSeparator: 'x',
+  pastMatchBadgeLabel: 'Disputada',
+  fixtureUnavailableLabel: 'Detalhes da partida indisponíveis',
+  matchdayLabel: 'Rodada {n}',
+  roundOf32Label: 'Trinta e dois avos de final',
+  roundOf16Label: 'Oitavas de final',
+  quarterFinalLabel: 'Quartas de final',
+  semiFinalLabel: 'Semifinal',
+  thirdPlaceMatchLabel: 'Disputa pelo terceiro lugar',
+  finalLabel: 'Final',
 }
 
 const fr: UiStrings = {
@@ -304,6 +360,20 @@ const fr: UiStrings = {
   venueMapAriaLabel: 'Carte de {venue} et des points de transport à proximité',
   answerFooterHint: 'RÉPONSE · TOUCHEZ LA BARRE SOMBRE POUR BASCULER →',
   changeMatchLabel: 'Changer de match ou de langue',
+  ariaFixtureGroup: 'Match',
+  setupUpcomingSectionLabel: 'À venir',
+  setupPastSectionLabel: 'Passés',
+  fixtureTbdLabel: 'À déterminer',
+  fixtureVsSeparator: 'vs',
+  pastMatchBadgeLabel: 'Joué',
+  fixtureUnavailableLabel: 'Détails du match indisponibles',
+  matchdayLabel: 'Journée {n}',
+  roundOf32Label: 'Seizièmes de finale',
+  roundOf16Label: 'Huitièmes de finale',
+  quarterFinalLabel: 'Quarts de finale',
+  semiFinalLabel: 'Demi-finale',
+  thirdPlaceMatchLabel: 'Match pour la troisième place',
+  finalLabel: 'Finale',
 }
 
 const ar: UiStrings = {
@@ -366,6 +436,20 @@ const ar: UiStrings = {
   venueMapAriaLabel: 'خريطة {venue} ونقاط المواصلات القريبة',
   answerFooterHint: 'الإجابة · اضغط على الشريط الداكن للتبديل ←',
   changeMatchLabel: 'تغيير المباراة أو اللغة',
+  ariaFixtureGroup: 'المباراة',
+  setupUpcomingSectionLabel: 'القادمة',
+  setupPastSectionLabel: 'السابقة',
+  fixtureTbdLabel: 'لم يُحدد بعد',
+  fixtureVsSeparator: 'ضد',
+  pastMatchBadgeLabel: 'انتهت',
+  fixtureUnavailableLabel: 'تفاصيل المباراة غير متاحة',
+  matchdayLabel: 'الجولة {n}',
+  roundOf32Label: 'دور الـ32',
+  roundOf16Label: 'دور الـ16',
+  quarterFinalLabel: 'ربع النهائي',
+  semiFinalLabel: 'نصف النهائي',
+  thirdPlaceMatchLabel: 'مباراة تحديد المركز الثالث',
+  finalLabel: 'النهائي',
 }
 
 const de: UiStrings = {
@@ -428,6 +512,20 @@ const de: UiStrings = {
   venueMapAriaLabel: 'Karte von {venue} und nahen Verkehrspunkten',
   answerFooterHint: 'ANTWORT · TIPPEN SIE AUF DIE DUNKLE LEISTE ZUM WECHSELN →',
   changeMatchLabel: 'Spiel oder Sprache ändern',
+  ariaFixtureGroup: 'Spiel',
+  setupUpcomingSectionLabel: 'Bevorstehend',
+  setupPastSectionLabel: 'Vergangen',
+  fixtureTbdLabel: 'Noch offen',
+  fixtureVsSeparator: 'gegen',
+  pastMatchBadgeLabel: 'Gespielt',
+  fixtureUnavailableLabel: 'Spieldetails nicht verfügbar',
+  matchdayLabel: 'Spieltag {n}',
+  roundOf32Label: 'Runde der letzten 32',
+  roundOf16Label: 'Achtelfinale',
+  quarterFinalLabel: 'Viertelfinale',
+  semiFinalLabel: 'Halbfinale',
+  thirdPlaceMatchLabel: 'Spiel um Platz drei',
+  finalLabel: 'Finale',
 }
 
 const ja: UiStrings = {
@@ -489,6 +587,20 @@ const ja: UiStrings = {
   venueMapAriaLabel: '{venue}と周辺の交通拠点の地図',
   answerFooterHint: '回答 · 暗いバーをタップして切り替え →',
   changeMatchLabel: '試合や言語を変更',
+  ariaFixtureGroup: '試合',
+  setupUpcomingSectionLabel: '今後の試合',
+  setupPastSectionLabel: '終了した試合',
+  fixtureTbdLabel: '未定',
+  fixtureVsSeparator: '対',
+  pastMatchBadgeLabel: '終了',
+  fixtureUnavailableLabel: '試合の詳細を取得できません',
+  matchdayLabel: 'マッチデー{n}',
+  roundOf32Label: 'ラウンド32',
+  roundOf16Label: 'ラウンド16',
+  quarterFinalLabel: '準々決勝',
+  semiFinalLabel: '準決勝',
+  thirdPlaceMatchLabel: '3位決定戦',
+  finalLabel: '決勝',
 }
 
 const ko: UiStrings = {
@@ -550,6 +662,20 @@ const ko: UiStrings = {
   venueMapAriaLabel: '{venue}과 주변 교통 지점 지도',
   answerFooterHint: '답변 · 어두운 바를 탭하여 전환 →',
   changeMatchLabel: '경기 또는 언어 변경',
+  ariaFixtureGroup: '경기',
+  setupUpcomingSectionLabel: '예정된 경기',
+  setupPastSectionLabel: '종료된 경기',
+  fixtureTbdLabel: '미정',
+  fixtureVsSeparator: '대',
+  pastMatchBadgeLabel: '종료',
+  fixtureUnavailableLabel: '경기 정보를 가져올 수 없습니다',
+  matchdayLabel: '매치데이 {n}',
+  roundOf32Label: '32강',
+  roundOf16Label: '16강',
+  quarterFinalLabel: '8강',
+  semiFinalLabel: '준결승',
+  thirdPlaceMatchLabel: '3위 결정전',
+  finalLabel: '결승',
 }
 
 export const uiStrings: Record<string, UiStrings> = { en, es, pt, fr, ar, de, ja, ko }
