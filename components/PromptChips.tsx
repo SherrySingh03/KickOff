@@ -21,7 +21,7 @@ export function PromptChips({ languageCode, onSelect }: PromptChipsProps) {
             <button
               type="button"
               onClick={() => onSelect(chip.text)}
-              className="flex w-full items-center gap-3.5 rounded-lg border border-line bg-surface px-4 py-3.5 text-left transition-colors hover:border-pine/40"
+              className="flex w-full items-center gap-3.5 rounded-lg border border-line bg-surface px-4 py-3.5 text-left shadow-card transition-colors hover:border-pine/40"
             >
               <Icon name={chip.icon} size={22} className="shrink-0 text-pine" />
               <span className="flex-1 text-base font-medium text-ink">{chip.text}</span>

@@ -75,7 +75,7 @@ export function AnswerCard({
   return (
     <article
       aria-live="polite"
-      className="rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(23,48,42,0.04),0_14px_30px_-20px_rgba(23,48,42,0.16)]"
+      className="rounded-2xl border border-line bg-surface p-5 shadow-card"
     >
       <div
         className={`mb-3 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] ${

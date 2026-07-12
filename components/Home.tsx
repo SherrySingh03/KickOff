@@ -74,7 +74,9 @@ export function Home({ prefs, onChangeMatch }: HomeProps) {
   }
 
   return (
-    <main className="mx-auto flex max-w-[520px] flex-col gap-4 px-5 py-6 pb-24">
+    <main
+      className={`mx-auto flex max-w-[520px] flex-col gap-4 px-5 py-6 ${activeQuestion ? 'pb-24' : 'pb-40'}`}
+    >
       {activeQuestion ? (
         <AnswerScreen
           languageCode={prefs.languageCode}
@@ -98,11 +100,17 @@ export function Home({ prefs, onChangeMatch }: HomeProps) {
             onChangeMatch={onChangeMatch}
           />
           <PromptChips languageCode={prefs.languageCode} onSelect={handleAsk} />
-          <ChatInput languageCode={prefs.languageCode} onSubmit={handleAsk} />
           <SessionCounter languageCode={prefs.languageCode} count={sessionCount} />
         </>
       )}
-      <BottomNav venueId={prefs.venueId} languageCode={prefs.languageCode} />
+      <div className="fixed inset-x-0 bottom-0 z-10 space-y-2 bg-paper pt-2 shadow-footer">
+        {!activeQuestion && (
+          <div className="px-5">
+            <ChatInput languageCode={prefs.languageCode} onSubmit={handleAsk} />
+          </div>
+        )}
+        <BottomNav venueId={prefs.venueId} languageCode={prefs.languageCode} />
+      </div>
 
       {volunteerModeOpen && result && (
         <VolunteerModeScreen

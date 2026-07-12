@@ -43,6 +43,10 @@ const config: Config = {
         sans: ['var(--font-plex-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-plex-mono)', 'ui-monospace', 'monospace'],
       },
+      boxShadow: {
+        card: '0 1px 2px rgba(23,48,42,0.04), 0 14px 30px -20px rgba(23,48,42,0.16)',
+        footer: '0 -6px 20px -10px rgba(23,48,42,0.18)',
+      },
     },
   },
   plugins: [],
