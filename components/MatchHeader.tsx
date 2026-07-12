@@ -6,7 +6,7 @@ import { getVenue } from '@/lib/venueLookup'
 import { computeLeaveBy, computeMatchCountdown, computeTypicalArrivalAdvice } from '@/lib/timing'
 import { getUiStrings, formatUiString } from '@/i18n/ui-strings'
 import { getWeather, type WeatherResult } from '@/lib/weather'
-import { formatRoundLabel } from '@/lib/roundLabels'
+import { formatRoundLabel, teamLabel } from '@/lib/roundLabels'
 import { Icon, type IconName } from './Icon'
 import type { WeatherCondition } from '@/app/api/weather/route'
 import type { Fixture } from '@/types'
@@ -71,10 +71,14 @@ export function MatchHeader({ venueId, languageCode, fixture, onChangeMatch }: M
   const typicalArrival = computeTypicalArrivalAdvice(kickoffISO, venueId)
 
   const formatTime = (iso: string) =>
-    new Date(iso).toLocaleTimeString(languageCode, { hour: 'numeric', minute: '2-digit' })
+    new Date(iso).toLocaleTimeString(languageCode, {
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZone: venue.timezone,
+    })
 
-  const team1 = fixture ? (fixture.team1IsTbd ? strings.fixtureTbdLabel : fixture.team1) : undefined
-  const team2 = fixture ? (fixture.team2IsTbd ? strings.fixtureTbdLabel : fixture.team2) : undefined
+  const team1 = fixture ? teamLabel(fixture.team1, fixture.team1IsTbd, strings) : undefined
+  const team2 = fixture ? teamLabel(fixture.team2, fixture.team2IsTbd, strings) : undefined
 
   return (
     <section aria-labelledby="match-header-heading" className="overflow-hidden rounded-2xl bg-ink shadow-card">
@@ -87,7 +91,11 @@ export function MatchHeader({ venueId, languageCode, fixture, onChangeMatch }: M
         {fixture && fixture.status === 'past' && (
           <p className="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-on-dark-muted">
             {strings.pastMatchBadgeLabel} ·{' '}
-            {new Date(fixture.kickoffISO).toLocaleDateString(languageCode, { month: 'long', day: 'numeric' })}
+            {new Date(fixture.kickoffISO).toLocaleDateString(languageCode, {
+              month: 'long',
+              day: 'numeric',
+              timeZone: venue.timezone,
+            })}
           </p>
         )}
         <div className="flex items-start justify-between gap-3">

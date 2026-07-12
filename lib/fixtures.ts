@@ -1,12 +1,8 @@
 import type { Fixture } from '@/types'
+import { createSessionCache } from './sessionCache'
 
 const CACHE_KEY = 'kickoff:fixtures'
-const CACHE_TTL_MS = 15 * 60 * 1000
-
-interface CachedFixtures {
-  fixtures: Fixture[]
-  cachedAt: number
-}
+const cache = createSessionCache<Fixture[]>(15 * 60 * 1000)
 
 function isValidFixture(value: unknown): value is Fixture {
   if (typeof value !== 'object' || value === null) return false
@@ -24,31 +20,12 @@ function isValidFixture(value: unknown): value is Fixture {
   )
 }
 
-function readCache(): Fixture[] | undefined {
-  try {
-    const raw = sessionStorage.getItem(CACHE_KEY)
-    if (!raw) return undefined
-    const parsed = JSON.parse(raw) as Partial<CachedFixtures>
-    if (typeof parsed.cachedAt !== 'number' || !Array.isArray(parsed.fixtures)) return undefined
-    if (Date.now() - parsed.cachedAt > CACHE_TTL_MS) return undefined
-    if (!parsed.fixtures.every(isValidFixture)) return undefined
-    return parsed.fixtures
-  } catch {
-    return undefined
-  }
-}
-
-function writeCache(fixtures: Fixture[]): void {
-  try {
-    const entry: CachedFixtures = { fixtures, cachedAt: Date.now() }
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify(entry))
-  } catch {
-    // sessionStorage unavailable or full — caching is a best-effort optimization, not required for correctness
-  }
+function isValidFixtureList(value: unknown): value is Fixture[] {
+  return Array.isArray(value) && value.every(isValidFixture)
 }
 
 export async function getFixtures(): Promise<Fixture[]> {
-  const cached = readCache()
+  const cached = cache.read(CACHE_KEY, isValidFixtureList)
   if (cached) return cached
 
   try {
@@ -57,7 +34,7 @@ export async function getFixtures(): Promise<Fixture[]> {
     const json: unknown = await response.json()
     if (!Array.isArray(json)) return []
     const fixtures = json.filter(isValidFixture)
-    writeCache(fixtures)
+    cache.write(CACHE_KEY, fixtures)
     return fixtures
   } catch {
     return []

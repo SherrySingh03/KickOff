@@ -6,6 +6,7 @@ export const venues: Venue[] = [
     name: 'MetLife Stadium',
     city: 'East Rutherford, New Jersey',
     country: 'USA',
+    timezone: 'America/New_York',
     lat: 40.8135,
     lng: -74.0745,
     parking: {
@@ -45,7 +46,7 @@ export const venues: Venue[] = [
     prohibitedItems: ['Backpacks', 'Camera bags', 'Non-clear bags or totes larger than a small clutch'],
     permittedNotes: [
       'One clear bag per person, 12"x6"x12" (30.5cm x 15cm x 30.5cm) or smaller',
-      'A small clutch or purse is allowed if it does not exceed the clear-bag size limit',
+      'A small non-clear clutch or purse is allowed if it is 4.5"x6.5" (11.4cm x 16.5cm) or smaller',
       'Medical bags are permitted after inspection at the gate',
     ],
     accessibility: [
@@ -70,6 +71,7 @@ export const venues: Venue[] = [
     sources: [
       'https://www.metlifestadium.com/plan-your-visit/a-z-guide',
       'https://www.metlifestadium.com/plan-your-visit/parking-tailgating/general-event-parking',
+      'https://www.newyorkjets.com/news/parking-faq',
     ],
   },
   {
@@ -77,12 +79,13 @@ export const venues: Venue[] = [
     name: 'Estadio Azteca',
     city: 'Mexico City, Mexico',
     country: 'Mexico',
+    timezone: 'America/Mexico_City',
     lat: 19.3029,
     lng: -99.1505,
     parking: {
       available: true,
       note:
-        'No general public parking near the stadium is recommended for matchdays — public transit is strongly preferred. On-site venue-operated parking opens 4 hours before events, at published rates of roughly MXN 120 for cars/motorcycles, MXN 360 for minibuses, and MXN 480 for buses.',
+        'No general public parking near the stadium is recommended for matchdays — public transit is strongly preferred. On-site venue-operated parking opens 4 hours before events, at a published rate of roughly MXN 100-120.',
     },
     transit: [
       {
@@ -143,6 +146,7 @@ export const venues: Venue[] = [
     name: 'BMO Field',
     city: 'Toronto, Ontario',
     country: 'Canada',
+    timezone: 'America/Toronto',
     lat: 43.6332,
     lng: -79.4185,
     parking: {
@@ -211,12 +215,13 @@ export const venues: Venue[] = [
     name: 'AT&T Stadium',
     city: 'Arlington, Texas',
     country: 'USA',
+    timezone: 'America/Chicago',
     lat: 32.7478,
     lng: -97.0928,
     parking: {
       available: true,
       note:
-        'About 12,000 parking spaces across 15 numbered lots at the stadium itself, plus additional lettered lots near the Globe Life Field/Rangers ballpark complex used on event days. RV parking is available in Silver Lot 14. For the 2026 FIFA World Cup specifically, stadium parking is being sold in advance through JustPark rather than at the gate — arrive with a prepaid pass.',
+        'About 12,000 parking spaces across 15 numbered lots at the stadium itself, plus additional lettered lots near the Globe Life Field/Rangers ballpark complex used on event days. RV parking is available in Silver Lot 14. For tournament matches, stadium parking is being sold in advance through JustPark rather than at the gate, per the official event page — arrive with a prepaid pass.',
     },
     transit: [
       {
@@ -226,7 +231,7 @@ export const venues: Venue[] = [
         toPoint: 'CentrePort/DFW Airport Station',
         rideDurationMin: 90,
         note:
-          'The official World Cup host-committee guidance says to expect roughly 1.5 hours of travel time from downtown Dallas or Fort Worth to CentrePort/DFW Airport Station, the closest rail stop to the stadium. Trains run for several hours before kickoff, with the last train departing about 3 hours after the match ends.',
+          'The official host-committee guidance for the tournament says to expect roughly 1.5 hours of travel time from downtown Dallas or Fort Worth to CentrePort/DFW Airport Station, the closest rail stop to the stadium. Trains run for several hours before kickoff, with the last train departing about 3 hours after the match ends.',
       },
       {
         mode: 'shuttle',
@@ -259,7 +264,7 @@ export const venues: Venue[] = [
       'Clear plastic/vinyl/PVC tote bag up to 12"x6"x12"',
       'Small clutch/wristlet purse (clear or not) up to 4.5"x6.5", with or without a strap',
       'One-gallon clear resealable plastic freezer bag',
-      'One soft, factory-sealed, disposable 20oz (590ml) plastic water bottle per person — a FIFA World Cup 2026 rule applying at all US/Canada venues',
+      'One soft, factory-sealed, disposable 20oz (590ml) plastic water bottle per person — a tournament-wide rule applying at all US/Canada venues, per official event guidance',
     ],
     accessibility: [
       'Wheelchair and companion seating on all stadium levels',
@@ -302,12 +307,13 @@ export const venues: Venue[] = [
     name: 'Mercedes-Benz Stadium',
     city: 'Atlanta, Georgia',
     country: 'USA',
+    timezone: 'America/New_York',
     lat: 33.7554,
     lng: -84.4,
     parking: {
       available: true,
       note:
-        'Official event parking is cashless and sold in advance through the stadium\'s own portal, covering 11 official lots including the Red Deck and Silver Deck of the Georgia World Congress Center. The official site directs fans to the live portal for current World Cup pricing rather than publishing fixed rates.',
+        'Official event parking is cashless and sold in advance through the stadium\'s own portal, covering 11 official lots including the Red Deck and Silver Deck of the Georgia World Congress Center. The official site does not publish fixed rates for tournament matches and instead directs fans to its parking portal for pricing.',
     },
     transit: [
       {
@@ -342,7 +348,7 @@ export const venues: Venue[] = [
       'Bottles, cans, glass, and other outside beverage containers',
       'Cameras with a lens exceeding 6 inches, or non-compliant camera bags',
       'Chairs, booster seats, stools, or other seating devices',
-      'Strollers — specifically not permitted for the FIFA World Cup 26 semi-final per the official event page',
+      'Strollers — specifically not permitted for this tournament semi-final, per the official event page',
     ],
     permittedNotes: [
       'Clear bags (plastic/vinyl/PVC) up to 12in x 6in x 12in, including clear backpacks/fanny packs/cinch bags; one-gallon clear freezer bags are allowed',
@@ -351,7 +357,7 @@ export const venues: Venue[] = [
     ],
     accessibility: [
       'Wheelchair and companion accessible seating at every level',
-      'Sensory Room (KultureCity partnership) on the 100-level concourse at Section 133 — adjustable lighting, bubble walls, and tactile items, first-come first-served in 15-minute increments',
+      'Sensory Room (KultureCity partnership), a curated space for guests who may become overstimulated — available at Guest Services Centers on a first-come, first-served basis in 15-minute increments',
       'Complimentary sensory kits (noise-reducing headphones, fidget items) available at Guest Services Centers',
       'Mobility Ambassadors provide wheelchair escort service from entry to seat and back',
       'Complimentary assistive listening devices at Guest Services near Sections 116 and 244',
@@ -365,7 +371,7 @@ export const venues: Venue[] = [
       {
         type: 'accessibility',
         label: 'Sensory Room',
-        note: 'KultureCity-partnered sensory room at Section 133; first-come, first-served in 15-minute increments.',
+        note: 'KultureCity-partnered sensory room, available at Guest Services Centers on a first-come, first-served basis in 15-minute increments.',
       },
       {
         type: 'firstaid',
@@ -390,12 +396,13 @@ export const venues: Venue[] = [
     name: 'Hard Rock Stadium',
     city: 'Miami Gardens, Florida',
     country: 'USA',
+    timezone: 'America/New_York',
     lat: 25.9581,
     lng: -80.2389,
     parking: {
       available: true,
       note:
-        'Official stadium parking is cashless and reservation-based, sold via Ticketmaster/the official vendor in color-coded lots. For FIFA World Cup 2026 matches, parking must be pre-purchased through FIFA\'s official channels rather than bought at the gate.',
+        'Official stadium parking is cashless and reservation-based, sold via Ticketmaster/the official vendor in color-coded lots. For tournament matches, parking must be pre-purchased through the official event channels rather than bought at the gate.',
     },
     transit: [
       {
@@ -408,7 +415,7 @@ export const venues: Venue[] = [
       },
       {
         mode: 'shuttle',
-        label: 'Miami Game Day Express (official free FIFA World Cup 2026 shuttle)',
+        label: 'Miami Game Day Express (official free tournament shuttle)',
         fromPoint:
           'Four official hubs: Seminole Hard Rock Hotel & Casino (Hollywood), Golden Glades Multimodal Transit Center, Calder Casino (Miami Gardens), and the Aventura Brightline Station',
         toPoint: 'Hard Rock Stadium',
@@ -431,7 +438,7 @@ export const venues: Venue[] = [
       'Non-clear small bags/clutches larger than 4.5"x6.5"',
       'Backpacks, oversized purses, laptop bags, duffel bags, camera cases, coolers',
       'Outside food and drink',
-      'Smoking and vaping — strictly prohibited inside the venue per World Cup game-day guidance',
+      'Smoking and vaping — strictly prohibited inside the venue per official tournament game-day guidance',
     ],
     permittedNotes: [
       'One clear plastic, vinyl, or PVC bag no larger than 12"x6"x12", or one one-gallon clear ziplock bag',
@@ -456,7 +463,7 @@ export const venues: Venue[] = [
         type: 'accessibility',
         label: 'Sensory Room',
         note:
-          'Quiet, air-conditioned sensory room at Section 153 for guests with sensory sensitivities, made possible by the Dan Marino Foundation and Bose Corporation.',
+          'Quiet, air-conditioned sensory room at Section 153 for guests with sensory sensitivities, made possible by Altec Lansing.',
       },
       {
         type: 'firstaid',
@@ -465,13 +472,16 @@ export const venues: Venue[] = [
           'Published locations at Sections 104, 218, and 346; guests can also text (305) 623-6400 describing their issue and location.',
       },
     ],
-    typicalArrival: { heaviestStartMinutesBefore: 240, heaviestEndMinutesBefore: 120 },
+    typicalArrival: { heaviestStartMinutesBefore: 120, heaviestEndMinutesBefore: 30 },
     modeled: true,
     sources: [
       'https://www.hardrockstadium.com/stadium-policy/',
       'https://www.hardrockstadium.com/parking/',
       'https://www.hardrockstadium.com/accessibility/',
       'https://www.hardrockstadium.com/faq-items/ada-accessible-parking/',
+      'https://www.hardrockstadium.com/faq-items/gate-opening-times/',
+      'https://www.hardrockstadium.com/faq-items/sensory-room/',
+      'https://www.hardrockstadium.com/faq-items/first-aid/',
       'https://www.miamidade.gov/global/news-item.page?Mduid_news=news1509393998431105',
       'https://miamifwc26.com/miami-game-day-express-shuttle/',
     ],

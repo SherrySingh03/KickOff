@@ -19,8 +19,12 @@ export function getKnownQuestions(strings: UiStrings): KnownQuestion[] {
   ]
 }
 
+export function matchKnownQuestion(question: string, strings: UiStrings): KnownQuestion | undefined {
+  return getKnownQuestions(strings).find((q) => q.text === question)
+}
+
 export function matchKnownQuestionKey(question: string, strings: UiStrings): KnownQuestionKey | undefined {
-  return getKnownQuestions(strings).find((q) => q.text === question)?.key
+  return matchKnownQuestion(question, strings)?.key
 }
 
 export function isKnownQuestionKey(value: unknown): value is KnownQuestionKey {

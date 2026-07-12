@@ -40,7 +40,12 @@ export function hashQuestion(question: string, venueId: string, languageCode: st
   return hash.toString(36)
 }
 
-function isValidProseResult(candidate: Record<string, unknown>): boolean {
+export function isValidProseResult(candidate: Record<string, unknown>): candidate is {
+  questionInStaffLanguage: string
+  answerInFanLanguage: string
+  answerInStaffLanguage: string
+  grounded: boolean
+} {
   return (
     typeof candidate.questionInStaffLanguage === 'string' &&
     typeof candidate.answerInFanLanguage === 'string' &&
@@ -49,7 +54,15 @@ function isValidProseResult(candidate: Record<string, unknown>): boolean {
   )
 }
 
-function isValidVisualResult(candidate: Record<string, unknown>): boolean {
+export function isValidVisualResult(candidate: Record<string, unknown>): candidate is {
+  questionInStaffLanguage: string
+  titleInFanLanguage: string
+  titleInStaffLanguage: string
+  introInFanLanguage: string
+  introInStaffLanguage: string
+  steps: unknown[]
+  grounded: boolean
+} {
   return (
     typeof candidate.questionInStaffLanguage === 'string' &&
     typeof candidate.titleInFanLanguage === 'string' &&

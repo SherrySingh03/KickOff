@@ -5,7 +5,13 @@ import { languages } from '@/data/languages'
 import { getStaffLanguageForVenue } from '@/lib/venueLookup'
 import { isKnownQuestionKey, type KnownQuestionKey } from '@/lib/knownQuestions'
 import { clampIconType, clampStatus } from '@/lib/visualAnswer'
-import type { ProseAssistResult, VisualAssistResult, VisualAnswerStep } from '@/lib/assist'
+import {
+  isValidProseResult,
+  isValidVisualResult,
+  type ProseAssistResult,
+  type VisualAssistResult,
+  type VisualAnswerStep,
+} from '@/lib/assist'
 
 export const runtime = 'edge'
 
@@ -168,15 +174,7 @@ export async function POST(request: NextRequest) {
         grounded: boolean
       }>
 
-      if (
-        typeof parsed.questionInStaffLanguage !== 'string' ||
-        typeof parsed.titleInFanLanguage !== 'string' ||
-        typeof parsed.titleInStaffLanguage !== 'string' ||
-        typeof parsed.introInFanLanguage !== 'string' ||
-        typeof parsed.introInStaffLanguage !== 'string' ||
-        !Array.isArray(parsed.steps) ||
-        typeof parsed.grounded !== 'boolean'
-      ) {
+      if (!isValidVisualResult(parsed)) {
         return NextResponse.json({ error: 'Assistant unavailable' }, { status: 502 })
       }
 
@@ -224,12 +222,7 @@ export async function POST(request: NextRequest) {
       grounded: boolean
     }>
 
-    if (
-      typeof parsed.questionInStaffLanguage !== 'string' ||
-      typeof parsed.answerInFanLanguage !== 'string' ||
-      typeof parsed.answerInStaffLanguage !== 'string' ||
-      typeof parsed.grounded !== 'boolean'
-    ) {
+    if (!isValidProseResult(parsed)) {
       return NextResponse.json({ error: 'Assistant unavailable' }, { status: 502 })
     }
 

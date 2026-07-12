@@ -4,7 +4,7 @@ import { getUiStrings } from '@/i18n/ui-strings'
 import { Icon, type IconName } from './Icon'
 import { AnswerCard } from './AnswerCard'
 import { ChatInput } from './ChatInput'
-import { getKnownQuestions } from '@/lib/knownQuestions'
+import { getKnownQuestions, matchKnownQuestion } from '@/lib/knownQuestions'
 import { getStaffLanguageForVenue } from '@/lib/venueLookup'
 import type { AssistResult } from '@/lib/assist'
 
@@ -40,7 +40,7 @@ export function AnswerScreen({
   const canShowVolunteer = languageCode !== staffLanguageCode
 
   const knownQuestions = getKnownQuestions(strings)
-  const matched = knownQuestions.find((q) => q.text === question)
+  const matched = matchKnownQuestion(question, strings)
   const headerIcon: IconName = matched?.icon ?? 'sparkle'
   const followUps = knownQuestions.filter((q) => q.text !== question)
 
