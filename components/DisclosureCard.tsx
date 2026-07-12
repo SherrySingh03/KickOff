@@ -16,7 +16,7 @@ export function DisclosureCard({ icon, iconClassName, title, summary, children }
   const contentId = useId()
 
   return (
-    <div className="overflow-hidden rounded-lg border border-line bg-surface">
+    <div className="overflow-hidden rounded-lg border border-line bg-surface shadow-card">
       <button
         type="button"
         aria-expanded={expanded}

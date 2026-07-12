@@ -92,7 +92,8 @@ export function Setup({ onComplete, initialPrefs }: SetupProps) {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[520px] flex-col justify-center gap-7 px-6 py-12">
+    <main className="mx-auto flex h-dvh max-w-[520px] flex-col px-6">
+    <div className="flex-1 space-y-7 overflow-y-auto py-12">
       <div>
         <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-sm bg-pine text-on-dark">
           <Icon name="stadium" size={22} />
@@ -151,19 +152,22 @@ export function Setup({ onComplete, initialPrefs }: SetupProps) {
           </div>
         )}
       </section>
+    </div>
 
-      <button
-        type="button"
-        onClick={handleContinue}
-        disabled={!fixtureId}
-        className="flex items-center justify-center gap-2 rounded-xl bg-pine px-4 py-3.5 text-base font-semibold text-on-dark shadow-[0_8px_20px_-6px_rgba(30,110,91,0.5)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {strings.setupContinue}
-      </button>
-      <p className="flex items-center justify-center gap-1.5 text-center text-xs text-ink-muted">
-        <Icon name="schedule" size={15} />
-        {strings.setupFooterNote}
-      </p>
+      <div className="sticky bottom-0 space-y-3 bg-paper py-4">
+        <button
+          type="button"
+          onClick={handleContinue}
+          disabled={!fixtureId}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-pine px-4 py-3.5 text-base font-semibold text-on-dark shadow-[0_8px_20px_-6px_rgba(30,110,91,0.5)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {strings.setupContinue}
+        </button>
+        <p className="flex items-center justify-center gap-1.5 text-center text-xs text-ink-muted">
+          <Icon name="schedule" size={15} />
+          {strings.setupFooterNote}
+        </p>
+      </div>
     </main>
   )
 }

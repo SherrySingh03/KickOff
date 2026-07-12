@@ -77,7 +77,7 @@ export function MatchHeader({ venueId, languageCode, fixture, onChangeMatch }: M
   const team2 = fixture ? (fixture.team2IsTbd ? strings.fixtureTbdLabel : fixture.team2) : undefined
 
   return (
-    <section aria-labelledby="match-header-heading" className="overflow-hidden rounded-2xl bg-ink">
+    <section aria-labelledby="match-header-heading" className="overflow-hidden rounded-2xl bg-ink shadow-card">
       <div className="px-5 py-4">
         {countdown && (
           <p className="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-on-dark-muted">

@@ -40,7 +40,7 @@ export default function VenueGuidePage() {
   return (
     <main className="mx-auto max-w-[520px] px-6 py-8 pb-24">
       <h1 className="text-2xl font-semibold tracking-[-0.02em] text-ink">{venue.name}</h1>
-      <div className="mt-4 overflow-hidden rounded-xl border border-line">
+      <div className="mt-4 overflow-hidden rounded-xl border border-line shadow-card">
         <VenueMap venue={venue} languageCode={languageCode} />
       </div>
 
@@ -82,7 +82,9 @@ export default function VenueGuidePage() {
       <div className="mt-6">
         <RouteList venue={venue} languageCode={languageCode} />
       </div>
-      <BottomNav venueId={venue.id} languageCode={languageCode} />
+      <div className="fixed inset-x-0 bottom-0 z-10 shadow-footer">
+        <BottomNav venueId={venue.id} languageCode={languageCode} />
+      </div>
     </main>
   )
 }

@@ -38,6 +38,12 @@
 
   /* Text on Pine (#1E6E5B) backgrounds specifically, e.g. volunteer hold-up mode */
   --color-on-pine-tint: #cdeae0;
+
+  --font-plex-sans: 'IBM Plex Sans';
+  --font-plex-mono: 'IBM Plex Mono';
+  --font-plex-sans-arabic: 'IBM Plex Sans Arabic';
+  --font-plex-sans-jp: 'IBM Plex Sans JP';
+  --font-plex-sans-kr: 'IBM Plex Sans KR';
 }
 
 * {

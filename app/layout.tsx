@@ -1,43 +1,21 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
-import { IBM_Plex_Sans, IBM_Plex_Mono, IBM_Plex_Sans_Arabic, IBM_Plex_Sans_JP, IBM_Plex_Sans_KR } from 'next/font/google'
+import '@fontsource/ibm-plex-sans/400.css'
+import '@fontsource/ibm-plex-sans/500.css'
+import '@fontsource/ibm-plex-sans/600.css'
+import '@fontsource/ibm-plex-mono/500.css'
+import '@fontsource/ibm-plex-mono/600.css'
+import '@fontsource/ibm-plex-sans-arabic/400.css'
+import '@fontsource/ibm-plex-sans-arabic/500.css'
+import '@fontsource/ibm-plex-sans-arabic/600.css'
+import '@fontsource/ibm-plex-sans-jp/400.css'
+import '@fontsource/ibm-plex-sans-jp/500.css'
+import '@fontsource/ibm-plex-sans-jp/600.css'
+import '@fontsource/ibm-plex-sans-kr/400.css'
+import '@fontsource/ibm-plex-sans-kr/500.css'
+import '@fontsource/ibm-plex-sans-kr/600.css'
 import './globals.css'
 import { RtlSync } from '@/components/RtlSync'
-
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-plex-sans',
-  display: 'swap',
-})
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['500', '600'],
-  variable: '--font-plex-mono',
-  display: 'swap',
-})
-
-const plexSansArabic = IBM_Plex_Sans_Arabic({
-  subsets: ['arabic'],
-  weight: ['400', '500', '600'],
-  variable: '--font-plex-sans-arabic',
-  display: 'swap',
-})
-
-const plexSansJP = IBM_Plex_Sans_JP({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-plex-sans-jp',
-  display: 'swap',
-})
-
-const plexSansKR = IBM_Plex_Sans_KR({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-plex-sans-kr',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: 'KickOff',
@@ -52,11 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   await headers()
 
   return (
-    <html
-      lang="en"
-      dir="ltr"
-      className={`${plexSans.variable} ${plexMono.variable} ${plexSansArabic.variable} ${plexSansJP.variable} ${plexSansKR.variable}`}
-    >
+    <html lang="en" dir="ltr">
       <body className="bg-paper font-sans text-ink antialiased">
         <RtlSync />
         {children}
