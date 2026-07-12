@@ -19,8 +19,7 @@ interface AnswerScreenProps {
   onRetry: () => void
   onAsk: (question: string) => void
   onBack: () => void
-  showingStaffLanguage: boolean
-  onToggleStaffLanguage: () => void
+  onOpenVolunteerMode: () => void
 }
 
 export function AnswerScreen({
@@ -34,8 +33,7 @@ export function AnswerScreen({
   onRetry,
   onAsk,
   onBack,
-  showingStaffLanguage,
-  onToggleStaffLanguage,
+  onOpenVolunteerMode,
 }: AnswerScreenProps) {
   const strings = getUiStrings(languageCode)
   const staffLanguageCode = getStaffLanguageForVenue(venueId)
@@ -70,8 +68,7 @@ export function AnswerScreen({
         onRetry={onRetry}
         venueId={venueId}
         kickoffISO={kickoffISO}
-        showingStaffLanguage={showingStaffLanguage}
-        onToggleStaffLanguage={onToggleStaffLanguage}
+        onOpenVolunteerMode={onOpenVolunteerMode}
       />
 
       {result && !error && followUps.length > 0 && (

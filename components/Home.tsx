@@ -6,6 +6,7 @@ import { MatchHeader } from './MatchHeader'
 import { PromptChips } from './PromptChips'
 import { ChatInput } from './ChatInput'
 import { AnswerScreen } from './AnswerScreen'
+import { VolunteerModeScreen } from './VolunteerModeScreen'
 import { SessionCounter } from './SessionCounter'
 import { BottomNav } from './BottomNav'
 import { askAssistant, type AssistResult } from '@/lib/assist'
@@ -13,6 +14,7 @@ import { getSessionCount, incrementSessionCount } from '@/lib/sessionCounter'
 import { getUiStrings } from '@/i18n/ui-strings'
 import { matchKnownQuestionKey } from '@/lib/knownQuestions'
 import { getFixtures, getFixtureById } from '@/lib/fixtures'
+import { getStaffLanguageForVenue } from '@/lib/venueLookup'
 
 interface HomeProps {
   prefs: FanPrefs
@@ -25,7 +27,7 @@ export function Home({ prefs, onChangeMatch }: HomeProps) {
   const [isLoading, setIsLoading] = useState(false)
   const [activeQuestion, setActiveQuestion] = useState<string | null>(null)
   const [sessionCount, setSessionCount] = useState(() => getSessionCount())
-  const [showingStaffLanguage, setShowingStaffLanguage] = useState(false)
+  const [volunteerModeOpen, setVolunteerModeOpen] = useState(false)
   const [fixture, setFixture] = useState<Fixture | undefined>(undefined)
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export function Home({ prefs, onChangeMatch }: HomeProps) {
     setError(false)
     setResult(null)
     setIsLoading(true)
-    setShowingStaffLanguage(false)
+    setVolunteerModeOpen(false)
     try {
       const strings = getUiStrings(prefs.languageCode)
       const questionKey = matchKnownQuestionKey(question, strings)
@@ -68,7 +70,7 @@ export function Home({ prefs, onChangeMatch }: HomeProps) {
     setActiveQuestion(null)
     setResult(null)
     setError(false)
-    setShowingStaffLanguage(false)
+    setVolunteerModeOpen(false)
   }
 
   return (
@@ -85,8 +87,7 @@ export function Home({ prefs, onChangeMatch }: HomeProps) {
           onRetry={handleRetry}
           onAsk={handleAsk}
           onBack={handleBack}
-          showingStaffLanguage={showingStaffLanguage}
-          onToggleStaffLanguage={() => setShowingStaffLanguage((current) => !current)}
+          onOpenVolunteerMode={() => setVolunteerModeOpen(true)}
         />
       ) : (
         <>
@@ -102,6 +103,17 @@ export function Home({ prefs, onChangeMatch }: HomeProps) {
         </>
       )}
       <BottomNav venueId={prefs.venueId} languageCode={prefs.languageCode} />
+
+      {volunteerModeOpen && result && (
+        <VolunteerModeScreen
+          fanLanguageCode={prefs.languageCode}
+          staffLanguageCode={getStaffLanguageForVenue(prefs.venueId)}
+          venueId={prefs.venueId}
+          kickoffISO={kickoffISO}
+          result={result}
+          onClose={() => setVolunteerModeOpen(false)}
+        />
+      )}
     </main>
   )
 }

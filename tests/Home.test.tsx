@@ -56,7 +56,7 @@ describe('Home', () => {
     expect(screen.getByText('Getting back after the match')).toBeInTheDocument()
   })
 
-  it('resets the volunteer toggle to fan-language when a new question is asked', async () => {
+  it('opens the full-screen volunteer mode with the answer in the staff language when the dark bar is tapped', async () => {
     const frPrefs: FanPrefs = { venueId: 'metlife', languageCode: 'fr', fixtureId: 'metlife:2026-07-19' }
     render(<Home prefs={frPrefs} onChangeMatch={() => {}} />)
 
@@ -64,13 +64,38 @@ describe('Home', () => {
     await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
 
     fireEvent.click(screen.getByText('Montrer à un bénévole · English'))
-    expect(screen.getByText('Masquer')).toBeInTheDocument()
+
+    expect(screen.getByText('Please help this fan')).toBeInTheDocument()
+    expect(screen.getByText('How do I get there?')).toBeInTheDocument()
+    expect(screen.getAllByText('Take the train.').length).toBeGreaterThan(0)
+  })
+
+  it('closes volunteer mode via its exit button, back to the normal answer screen', async () => {
+    const frPrefs: FanPrefs = { venueId: 'metlife', languageCode: 'fr', fixtureId: 'metlife:2026-07-19' }
+    render(<Home prefs={frPrefs} onChangeMatch={() => {}} />)
+
+    fireEvent.click(screen.getByText("Comment s'y rendre ?"))
+    await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
+    fireEvent.click(screen.getByText('Montrer à un bénévole · English'))
+    expect(screen.getByText('Please help this fan')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Retour au Français' }))
+    expect(screen.queryByText('Please help this fan')).not.toBeInTheDocument()
+  })
+
+  it('closes volunteer mode when a new question is asked', async () => {
+    const frPrefs: FanPrefs = { venueId: 'metlife', languageCode: 'fr', fixtureId: 'metlife:2026-07-19' }
+    render(<Home prefs={frPrefs} onChangeMatch={() => {}} />)
+
+    fireEvent.click(screen.getByText("Comment s'y rendre ?"))
+    await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
+    fireEvent.click(screen.getByText('Montrer à un bénévole · English'))
+    expect(screen.getByText('Please help this fan')).toBeInTheDocument()
 
     fireEvent.click(screen.getByText("Qu'est-ce que je peux apporter ?"))
     await waitFor(() => expect(screen.getByText('Take the train.')).toBeInTheDocument())
 
-    expect(screen.getByText('Montrer à un bénévole · English')).toBeInTheDocument()
-    expect(screen.queryByText('Masquer')).not.toBeInTheDocument()
+    expect(screen.queryByText('Please help this fan')).not.toBeInTheDocument()
   })
 
   it('fires onChangeMatch when the MatchHeader edit button is tapped', () => {
