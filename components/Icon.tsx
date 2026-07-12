@@ -30,6 +30,7 @@ export type IconName =
   | 'arrowBack'
   | 'edit'
   | 'helpingHand'
+  | 'speaker'
 
 interface IconProps {
   name: IconName
@@ -220,6 +221,12 @@ const paths: Record<IconName, JSX.Element> = {
       <path d="M4 14.5c0-1.4 1.1-2.5 2.5-2.5H11l3.5 1.75a1.25 1.25 0 0 1-1.1 2.25L10 15" />
       <path d="M4 14.5V20M10 15h4.25c.9 0 1.75-.5 2.25-1.25l2-3a1.25 1.25 0 0 0-1.9-1.6L14 11.5" />
       <path d="M12.5 4.5c1-1.2 2.8-1.2 3.5.2.7-1.4 2.5-1.4 3.5-.2 1 1.2.6 2.7-.5 3.8l-3 2.8-3-2.8c-1.1-1.1-1.5-2.6-.5-3.8Z" />
+    </>
+  ),
+  speaker: (
+    <>
+      <path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4Z" />
+      <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />
     </>
   ),
 }
