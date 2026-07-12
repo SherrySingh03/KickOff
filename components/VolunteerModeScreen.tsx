@@ -6,6 +6,7 @@ import { getVenue } from '@/lib/venueLookup'
 import { computeLeaveBy } from '@/lib/timing'
 import { Icon } from './Icon'
 import { VisualAnswerBody } from './VisualAnswerBody'
+import { AnswerMeta } from './AnswerMeta'
 import type { AssistResult } from '@/lib/assist'
 
 interface VolunteerModeScreenProps {
@@ -84,26 +85,13 @@ export function VolunteerModeScreen({
               <p className="text-base leading-relaxed text-ink">{result.answerInStaffLanguage}</p>
             )}
 
-            {leaveBy && (
-              <div className="mt-4 flex items-center gap-2.5 rounded-lg bg-amber-tint px-3.5 py-2.5">
-                <Icon name="schedule" size={18} className="shrink-0 text-amber" />
-                <span className="text-sm font-medium text-amber-tint-ink">
-                  {formatUiString(staffStrings.answerLeaveByChip, {
-                    time: new Date(leaveBy.leaveByISO).toLocaleTimeString(staffLanguageCode, {
-                      hour: 'numeric',
-                      minute: '2-digit',
-                    }),
-                  })}
-                </span>
-              </div>
-            )}
-
-            {result.grounded && venue && (
-              <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-muted">
-                <Icon name="verified" size={14} className="shrink-0 text-pine" />
-                {formatUiString(staffStrings.answerSourceNote, { venue: venue.name })}
-              </p>
-            )}
+            <AnswerMeta
+              leaveBy={leaveBy}
+              venue={venue}
+              grounded={result.grounded}
+              strings={staffStrings}
+              languageCode={staffLanguageCode}
+            />
           </div>
         </div>
       </div>

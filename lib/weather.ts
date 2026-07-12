@@ -1,4 +1,5 @@
 import type { WeatherCondition } from '@/app/api/weather/route'
+import { createSessionCache } from './sessionCache'
 
 export interface WeatherResult {
   temperatureC: number
@@ -16,37 +17,10 @@ const CONDITIONS: WeatherCondition[] = [
   'thunderstorm',
 ]
 
-const CACHE_TTL_MS = 15 * 60 * 1000
-
-interface CachedWeather {
-  result: WeatherResult
-  cachedAt: number
-}
+const cache = createSessionCache<WeatherResult>(15 * 60 * 1000)
 
 function cacheKey(venueId: string): string {
   return `kickoff:weather:${venueId}`
-}
-
-function readCache(venueId: string): WeatherResult | undefined {
-  try {
-    const raw = sessionStorage.getItem(cacheKey(venueId))
-    if (!raw) return undefined
-    const parsed = JSON.parse(raw) as Partial<CachedWeather>
-    if (typeof parsed.cachedAt !== 'number' || !isValidWeatherResult(parsed.result)) return undefined
-    if (Date.now() - parsed.cachedAt > CACHE_TTL_MS) return undefined
-    return parsed.result
-  } catch {
-    return undefined
-  }
-}
-
-function writeCache(venueId: string, result: WeatherResult): void {
-  try {
-    const entry: CachedWeather = { result, cachedAt: Date.now() }
-    sessionStorage.setItem(cacheKey(venueId), JSON.stringify(entry))
-  } catch {
-    // sessionStorage unavailable or full — caching is a best-effort optimization, not required for correctness
-  }
 }
 
 export function isValidWeatherResult(value: unknown): value is WeatherResult {
@@ -60,7 +34,7 @@ export function isValidWeatherResult(value: unknown): value is WeatherResult {
 }
 
 export async function getWeather(venueId: string): Promise<WeatherResult | undefined> {
-  const cached = readCache(venueId)
+  const cached = cache.read(cacheKey(venueId), isValidWeatherResult)
   if (cached) return cached
 
   try {
@@ -68,7 +42,7 @@ export async function getWeather(venueId: string): Promise<WeatherResult | undef
     if (!response.ok) return undefined
     const json: unknown = await response.json()
     if (!isValidWeatherResult(json)) return undefined
-    writeCache(venueId, json)
+    cache.write(cacheKey(venueId), json)
     return json
   } catch {
     return undefined

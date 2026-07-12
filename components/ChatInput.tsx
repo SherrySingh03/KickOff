@@ -26,7 +26,7 @@ export function ChatInput({ languageCode, onSubmit, placeholder }: ChatInputProp
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex items-center gap-3 rounded-xl border-[1.5px] border-line bg-surface px-4 py-3 shadow-[0_4px_14px_-8px_rgba(23,48,42,0.2)]"
+      className="flex items-center gap-3 rounded-xl border-[1.5px] border-line bg-surface px-4 py-3 shadow-lifted"
     >
       <Icon name="sparkle" size={20} className="shrink-0 text-pine" />
       <label htmlFor="chat-input" className="sr-only">

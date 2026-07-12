@@ -4,6 +4,7 @@ import { getUiStrings, formatUiString } from '@/i18n/ui-strings'
 import { getLanguage } from '@/data/languages'
 import { Icon } from './Icon'
 import { VisualAnswerBody } from './VisualAnswerBody'
+import { AnswerMeta } from './AnswerMeta'
 import { getVenue } from '@/lib/venueLookup'
 import { computeLeaveBy } from '@/lib/timing'
 import type { AssistResult } from '@/lib/assist'
@@ -92,26 +93,13 @@ export function AnswerCard({
         <p className="text-base leading-relaxed text-ink">{result.answerInFanLanguage}</p>
       )}
 
-      {leaveBy && (
-        <div className="mt-4 flex items-center gap-2.5 rounded-lg bg-amber-tint px-3.5 py-2.5">
-          <Icon name="schedule" size={18} className="shrink-0 text-amber" />
-          <span className="text-sm font-medium text-amber-tint-ink">
-            {formatUiString(strings.answerLeaveByChip, {
-              time: new Date(leaveBy.leaveByISO).toLocaleTimeString(languageCode, {
-                hour: 'numeric',
-                minute: '2-digit',
-              }),
-            })}
-          </span>
-        </div>
-      )}
-
-      {result.grounded && venue && (
-        <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-muted">
-          <Icon name="verified" size={14} className="shrink-0 text-pine" />
-          {formatUiString(strings.answerSourceNote, { venue: venue.name })}
-        </p>
-      )}
+      <AnswerMeta
+        leaveBy={leaveBy}
+        venue={venue}
+        grounded={result.grounded}
+        strings={strings}
+        languageCode={languageCode}
+      />
 
       {canShowVolunteer && (
         <button

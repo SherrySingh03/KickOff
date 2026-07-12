@@ -22,3 +22,7 @@ export function formatRoundLabel(round: string, strings: UiStrings): string {
 
   return round
 }
+
+export function teamLabel(team: string, isTbd: boolean, strings: UiStrings): string {
+  return isTbd ? strings.fixtureTbdLabel : team
+}

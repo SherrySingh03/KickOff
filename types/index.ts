@@ -3,6 +3,8 @@ export interface Venue {
   name: string
   city: string
   country: 'USA' | 'Canada' | 'Mexico'
+  /** IANA time zone identifier for the stadium's real-world location, e.g. "America/New_York". */
+  timezone: string
   lat: number
   lng: number
   parking: { available: boolean; note: string }

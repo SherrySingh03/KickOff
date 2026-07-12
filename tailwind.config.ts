@@ -46,6 +46,8 @@ const config: Config = {
       boxShadow: {
         card: '0 1px 2px rgba(23,48,42,0.04), 0 14px 30px -20px rgba(23,48,42,0.16)',
         footer: '0 -6px 20px -10px rgba(23,48,42,0.18)',
+        lifted: '0 4px 14px -8px rgba(23,48,42,0.2)',
+        cta: '0 8px 20px -6px rgba(30,110,91,0.5)',
       },
     },
   },
