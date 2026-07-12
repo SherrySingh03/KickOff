@@ -26,7 +26,33 @@ const fixtures: Fixture[] = [
     kickoffISO: '2026-06-11T13:00:00-06:00',
     status: 'past',
   },
+  {
+    fixtureId: 'hard-rock-stadium:2026-06-15',
+    venueId: 'hard-rock-stadium',
+    round: 'Matchday 5',
+    team1: 'Saudi Arabia',
+    team2: 'Uruguay',
+    team1IsTbd: false,
+    team2IsTbd: false,
+    kickoffISO: '2026-06-15T18:00:00-04:00',
+    status: 'past',
+  },
+  {
+    fixtureId: 'bmo-field:2026-06-20',
+    venueId: 'bmo-field',
+    round: 'Matchday 10',
+    team1: 'Germany',
+    team2: 'Ivory Coast',
+    team1IsTbd: false,
+    team2IsTbd: false,
+    kickoffISO: '2026-06-20T16:00:00-04:00',
+    status: 'past',
+  },
 ]
+
+function expandPast() {
+  fireEvent.click(screen.getByRole('button', { name: 'Past' }))
+}
 
 describe('Setup', () => {
   beforeEach(() => {
@@ -49,8 +75,30 @@ describe('Setup', () => {
   it('shows fixtures grouped into upcoming and past sections once loaded', async () => {
     render(<Setup onComplete={() => {}} />)
     await waitFor(() => expect(screen.getByText('Upcoming')).toBeInTheDocument())
-    expect(screen.getByText('Past')).toBeInTheDocument()
-    expect(screen.getByText('Mexico vs South Africa')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Past' })).toBeInTheDocument()
+  })
+
+  it('keeps the past section collapsed by default', async () => {
+    render(<Setup onComplete={() => {}} />)
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Past' })).toBeInTheDocument())
+    expect(screen.queryByText('Mexico vs South Africa')).not.toBeInTheDocument()
+  })
+
+  it('expands the past section on tap, revealing past fixtures in descending order (most recent first)', async () => {
+    render(<Setup onComplete={() => {}} />)
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Past' })).toBeInTheDocument())
+
+    expandPast()
+
+    const radios = screen.getAllByRole('radio')
+    const bmoIndex = radios.findIndex((el) => el.textContent?.includes('Germany vs Ivory Coast'))
+    const hardRockIndex = radios.findIndex((el) => el.textContent?.includes('Saudi Arabia vs Uruguay'))
+    const aztecaIndex = radios.findIndex((el) => el.textContent?.includes('Mexico vs South Africa'))
+    expect(bmoIndex).toBeGreaterThan(-1)
+    expect(hardRockIndex).toBeGreaterThan(-1)
+    expect(aztecaIndex).toBeGreaterThan(-1)
+    expect(bmoIndex).toBeLessThan(hardRockIndex)
+    expect(hardRockIndex).toBeLessThan(aztecaIndex)
   })
 
   it('renders TBD teams as the translated placeholder, never the raw code', async () => {
@@ -62,6 +110,8 @@ describe('Setup', () => {
 
   it('disables Continue until a fixture is selected', async () => {
     render(<Setup onComplete={() => {}} />)
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Past' })).toBeInTheDocument())
+    expandPast()
     await waitFor(() => expect(screen.getByText('Mexico vs South Africa')).toBeInTheDocument())
     expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled()
 
@@ -72,6 +122,8 @@ describe('Setup', () => {
   it('saves venueId derived from the selected fixture, plus fixtureId and languageCode', async () => {
     const onComplete = vi.fn()
     render(<Setup onComplete={onComplete} />)
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Past' })).toBeInTheDocument())
+    expandPast()
     await waitFor(() => expect(screen.getByText('Mexico vs South Africa')).toBeInTheDocument())
 
     fireEvent.click(screen.getByText('Mexico vs South Africa'))
@@ -87,6 +139,8 @@ describe('Setup', () => {
 
   it('applies RTL immediately for a first-time fan, without waiting for a reload', async () => {
     render(<Setup onComplete={() => {}} />)
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Past' })).toBeInTheDocument())
+    expandPast()
     await waitFor(() => expect(screen.getByText('Mexico vs South Africa')).toBeInTheDocument())
 
     fireEvent.click(screen.getByText('Mexico vs South Africa'))
@@ -97,7 +151,7 @@ describe('Setup', () => {
     expect(document.documentElement.dir).toBe('rtl')
   })
 
-  it('pre-fills language and pre-selects the matching fixture from initialPrefs', async () => {
+  it('pre-fills language, auto-expands past, and pre-selects the matching fixture from initialPrefs', async () => {
     render(
       <Setup
         onComplete={() => {}}

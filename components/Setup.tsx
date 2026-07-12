@@ -20,6 +20,7 @@ export function Setup({ onComplete, initialPrefs }: SetupProps) {
   const [languageCode, setLanguageCode] = useState<string>(initialPrefs?.languageCode ?? 'en')
   const [fixtureId, setFixtureId] = useState<string | undefined>(initialPrefs?.fixtureId)
   const [fixtures, setFixtures] = useState<Fixture[] | null>(null)
+  const [manualPastExpanded, setManualPastExpanded] = useState<boolean | null>(null)
   const strings = getUiStrings(languageCode)
 
   useEffect(() => {
@@ -42,7 +43,11 @@ export function Setup({ onComplete, initialPrefs }: SetupProps) {
   }
 
   const upcoming = fixtures?.filter((f) => f.status === 'upcoming') ?? []
-  const past = fixtures?.filter((f) => f.status === 'past') ?? []
+  const past = (fixtures?.filter((f) => f.status === 'past') ?? []).sort(
+    (a, b) => new Date(b.kickoffISO).getTime() - new Date(a.kickoffISO).getTime()
+  )
+  const selectedIsPast = past.some((f) => f.fixtureId === fixtureId)
+  const pastExpanded = manualPastExpanded ?? selectedIsPast
 
   function renderFixtureRow(fixture: Fixture) {
     const venue = getVenue(fixture.venueId)
@@ -125,10 +130,22 @@ export function Setup({ onComplete, initialPrefs }: SetupProps) {
             )}
             {past.length > 0 && (
               <>
-                <h3 className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-                  {strings.setupPastSectionLabel}
-                </h3>
-                {past.map(renderFixtureRow)}
+                <button
+                  type="button"
+                  aria-expanded={pastExpanded}
+                  onClick={() => setManualPastExpanded(!pastExpanded)}
+                  className="mt-1 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted"
+                >
+                  <span>{strings.setupPastSectionLabel}</span>
+                  <Icon
+                    name="chevronRight"
+                    size={16}
+                    className={`transition-transform ${pastExpanded ? 'rotate-90' : ''}`}
+                  />
+                </button>
+                {pastExpanded && (
+                  <div className="grid max-h-80 gap-2.5 overflow-y-auto pr-1">{past.map(renderFixtureRow)}</div>
+                )}
               </>
             )}
           </div>
