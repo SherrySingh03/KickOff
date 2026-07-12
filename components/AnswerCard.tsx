@@ -17,8 +17,7 @@ interface AnswerCardProps {
   onRetry: () => void
   venueId?: string
   kickoffISO?: string
-  showingStaffLanguage: boolean
-  onToggleStaffLanguage: () => void
+  onOpenVolunteerMode: () => void
 }
 
 export function AnswerCard({
@@ -30,8 +29,7 @@ export function AnswerCard({
   onRetry,
   venueId,
   kickoffISO,
-  showingStaffLanguage,
-  onToggleStaffLanguage,
+  onOpenVolunteerMode,
 }: AnswerCardProps) {
   const strings = getUiStrings(languageCode)
 
@@ -89,11 +87,9 @@ export function AnswerCard({
       </div>
 
       {result.format === 'visual' ? (
-        <VisualAnswerBody result={result} showingStaffLanguage={showingStaffLanguage} />
+        <VisualAnswerBody result={result} showingStaffLanguage={false} />
       ) : (
-        <p className="text-base leading-relaxed text-ink">
-          {showingStaffLanguage ? result.answerInStaffLanguage : result.answerInFanLanguage}
-        </p>
+        <p className="text-base leading-relaxed text-ink">{result.answerInFanLanguage}</p>
       )}
 
       {leaveBy && (
@@ -120,19 +116,15 @@ export function AnswerCard({
       {canShowVolunteer && (
         <button
           type="button"
-          onClick={onToggleStaffLanguage}
+          onClick={onOpenVolunteerMode}
           className="mt-4 flex w-full items-center gap-3 rounded-lg bg-ink px-4 py-3 text-left"
         >
           <Icon name="translate" size={22} className="shrink-0 text-on-dark-amber" />
           <span className="flex-1">
             <span className="block text-sm font-semibold text-on-dark">
-              {showingStaffLanguage
-                ? strings.hideVolunteer
-                : formatUiString(strings.answerVolunteerBarLabel, { language: staffLanguageName })}
+              {formatUiString(strings.answerVolunteerBarLabel, { language: staffLanguageName })}
             </span>
-            <span className="block text-xs text-on-dark-muted">
-              {showingStaffLanguage ? strings.answerVolunteerHintHide : strings.answerVolunteerHintShow}
-            </span>
+            <span className="block text-xs text-on-dark-muted">{strings.answerVolunteerHintShow}</span>
           </span>
           <Icon name="swapHorizontal" size={20} className="shrink-0 text-on-dark-muted" />
         </button>

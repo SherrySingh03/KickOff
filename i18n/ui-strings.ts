@@ -26,11 +26,9 @@ export interface UiStrings {
   chatSend: string
   promptChipsAriaLabel: string
   answerVolunteerBarLabel: string
-  hideVolunteer: string
   answerGroundedLabel: string
   answerNotGroundedLabel: string
   answerVolunteerHintShow: string
-  answerVolunteerHintHide: string
   answerLeaveByChip: string
   answerSourceNote: string
   answerBackAriaLabel: string
@@ -105,7 +103,6 @@ const en: UiStrings = {
   chatSend: 'Send',
   promptChipsAriaLabel: 'Suggested questions',
   answerVolunteerBarLabel: 'Show a volunteer · {language}',
-  hideVolunteer: 'Hide',
   answerGroundedLabel: 'Grounded answer',
   answerNotGroundedLabel: "Not on file — check with staff",
   answerLeaveByChip: 'Leave by {time}',
@@ -114,7 +111,6 @@ const en: UiStrings = {
   followUpPlaceholder: 'Ask a follow-up...',
   answerLoadingLabel: 'Getting your answer...',
   answerVolunteerHintShow: 'Flip this answer into the staff language',
-  answerVolunteerHintHide: 'Return to your language',
   answerError: "Couldn't get an answer. Please try again.",
   answerRetry: 'Try again',
   sessionCounter: '{count} questions answered this session',
@@ -185,7 +181,6 @@ const es: UiStrings = {
   chatSend: 'Enviar',
   promptChipsAriaLabel: 'Preguntas sugeridas',
   answerVolunteerBarLabel: 'Mostrar a un voluntario · {language}',
-  hideVolunteer: 'Ocultar',
   answerGroundedLabel: 'Respuesta verificada',
   answerNotGroundedLabel: 'No confirmado — consulta al personal',
   answerLeaveByChip: 'Sal antes de las {time}',
@@ -194,7 +189,6 @@ const es: UiStrings = {
   followUpPlaceholder: 'Haz una pregunta más...',
   answerLoadingLabel: 'Buscando tu respuesta...',
   answerVolunteerHintShow: 'Muestra esta respuesta en el idioma del personal',
-  answerVolunteerHintHide: 'Vuelve a tu idioma',
   answerError: 'No se pudo obtener una respuesta. Intenta de nuevo.',
   answerRetry: 'Intentar de nuevo',
   sessionCounter: '{count} preguntas respondidas en esta sesión',
@@ -265,7 +259,6 @@ const pt: UiStrings = {
   chatSend: 'Enviar',
   promptChipsAriaLabel: 'Perguntas sugeridas',
   answerVolunteerBarLabel: 'Mostrar a um voluntário · {language}',
-  hideVolunteer: 'Ocultar',
   answerGroundedLabel: 'Resposta verificada',
   answerNotGroundedLabel: 'Não confirmado — consulte a equipe',
   answerLeaveByChip: 'Saia até as {time}',
@@ -274,7 +267,6 @@ const pt: UiStrings = {
   followUpPlaceholder: 'Faça outra pergunta...',
   answerLoadingLabel: 'Buscando sua resposta...',
   answerVolunteerHintShow: 'Mostre esta resposta no idioma da equipe',
-  answerVolunteerHintHide: 'Voltar ao seu idioma',
   answerError: 'Não foi possível obter uma resposta. Tente novamente.',
   answerRetry: 'Tentar novamente',
   sessionCounter: '{count} perguntas respondidas nesta sessão',
@@ -345,7 +337,6 @@ const fr: UiStrings = {
   chatSend: 'Envoyer',
   promptChipsAriaLabel: 'Questions suggérées',
   answerVolunteerBarLabel: 'Montrer à un bénévole · {language}',
-  hideVolunteer: 'Masquer',
   answerGroundedLabel: 'Réponse vérifiée',
   answerNotGroundedLabel: 'Non confirmé — demandez au personnel',
   answerLeaveByChip: 'Partez avant {time}',
@@ -354,7 +345,6 @@ const fr: UiStrings = {
   followUpPlaceholder: 'Posez une autre question...',
   answerLoadingLabel: 'Recherche de votre réponse...',
   answerVolunteerHintShow: 'Afficher cette réponse dans la langue du personnel',
-  answerVolunteerHintHide: 'Revenir à votre langue',
   answerError: "Impossible d'obtenir une réponse. Veuillez réessayer.",
   answerRetry: 'Réessayer',
   sessionCounter: '{count} questions répondues pendant cette session',
@@ -425,7 +415,6 @@ const ar: UiStrings = {
   chatSend: 'إرسال',
   promptChipsAriaLabel: 'أسئلة مقترحة',
   answerVolunteerBarLabel: 'أظهر لمتطوع · {language}',
-  hideVolunteer: 'إخفاء',
   answerGroundedLabel: 'إجابة موثقة',
   answerNotGroundedLabel: 'غير مؤكد — يُرجى سؤال الموظفين',
   answerLeaveByChip: 'غادر قبل الساعة {time}',
@@ -434,7 +423,6 @@ const ar: UiStrings = {
   followUpPlaceholder: 'اطرح سؤالًا آخر...',
   answerLoadingLabel: 'جارٍ الحصول على إجابتك...',
   answerVolunteerHintShow: 'اعرض هذه الإجابة بلغة الموظفين',
-  answerVolunteerHintHide: 'العودة إلى لغتك',
   answerError: 'تعذر الحصول على إجابة. حاول مرة أخرى.',
   answerRetry: 'حاول مرة أخرى',
   sessionCounter: 'تمت الإجابة عن {count} أسئلة في هذه الجلسة',
@@ -505,7 +493,6 @@ const de: UiStrings = {
   chatSend: 'Senden',
   promptChipsAriaLabel: 'Vorgeschlagene Fragen',
   answerVolunteerBarLabel: 'Einem Freiwilligen zeigen · {language}',
-  hideVolunteer: 'Ausblenden',
   answerGroundedLabel: 'Geprüfte Antwort',
   answerNotGroundedLabel: 'Nicht bestätigt — beim Personal nachfragen',
   answerLeaveByChip: 'Aufbrechen bis {time}',
@@ -514,7 +501,6 @@ const de: UiStrings = {
   followUpPlaceholder: 'Weitere Frage stellen...',
   answerLoadingLabel: 'Antwort wird gesucht...',
   answerVolunteerHintShow: 'Diese Antwort in der Sprache des Personals zeigen',
-  answerVolunteerHintHide: 'Zurück zu deiner Sprache',
   answerError: 'Keine Antwort erhalten. Bitte versuche es erneut.',
   answerRetry: 'Erneut versuchen',
   sessionCounter: '{count} Fragen in dieser Sitzung beantwortet',
@@ -584,7 +570,6 @@ const ja: UiStrings = {
   chatSend: '送信',
   promptChipsAriaLabel: 'よくある質問',
   answerVolunteerBarLabel: 'ボランティアに見せる · {language}',
-  hideVolunteer: '隠す',
   answerGroundedLabel: '根拠のある回答',
   answerNotGroundedLabel: '未確認 — スタッフにご確認ください',
   answerLeaveByChip: '{time}までに出発',
@@ -593,7 +578,6 @@ const ja: UiStrings = {
   followUpPlaceholder: '別の質問をする...',
   answerLoadingLabel: '回答を取得しています...',
   answerVolunteerHintShow: 'この回答をスタッフの言語で表示',
-  answerVolunteerHintHide: '自分の言語に戻る',
   answerError: '回答を取得できませんでした。もう一度お試しください。',
   answerRetry: '再試行',
   sessionCounter: 'このセッションで{count}件の質問に回答しました',
@@ -663,7 +647,6 @@ const ko: UiStrings = {
   chatSend: '보내기',
   promptChipsAriaLabel: '추천 질문',
   answerVolunteerBarLabel: '자원봉사자에게 보여주기 · {language}',
-  hideVolunteer: '숨기기',
   answerGroundedLabel: '근거 기반 답변',
   answerNotGroundedLabel: '확인되지 않음 — 직원에게 문의하세요',
   answerLeaveByChip: '{time}까지 출발',
@@ -672,7 +655,6 @@ const ko: UiStrings = {
   followUpPlaceholder: '다른 질문하기...',
   answerLoadingLabel: '답변을 가져오는 중...',
   answerVolunteerHintShow: '이 답변을 직원 언어로 보기',
-  answerVolunteerHintHide: '내 언어로 돌아가기',
   answerError: '답변을 가져오지 못했습니다. 다시 시도해 주세요.',
   answerRetry: '다시 시도',
   sessionCounter: '이번 세션에서 {count}개의 질문에 답변했습니다',
