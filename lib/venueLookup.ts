@@ -1,34 +1,10 @@
 import { venues } from '@/data/venues'
-import type { Venue, TransitOption, Gate, Amenity } from '@/types'
+import type { Venue } from '@/types'
+
+const VENUE_BY_ID = new Map(venues.map((v) => [v.id, v]))
 
 export function getVenue(id: string): Venue | undefined {
-  return venues.find((v) => v.id === id)
-}
-
-export function getTransit(id: string): TransitOption[] {
-  return getVenue(id)?.transit ?? []
-}
-
-export function getPolicies(id: string): { prohibitedItems: string[]; permittedNotes: string[] } {
-  const venue = getVenue(id)
-  return {
-    prohibitedItems: venue?.prohibitedItems ?? [],
-    permittedNotes: venue?.permittedNotes ?? [],
-  }
-}
-
-export function getGates(id: string): Gate[] {
-  return getVenue(id)?.gates ?? []
-}
-
-export function getAmenities(id: string): Amenity[] {
-  return getVenue(id)?.amenities ?? []
-}
-
-export function getTypicalArrival(
-  id: string
-): { heaviestStartMinutesBefore: number; heaviestEndMinutesBefore: number } | undefined {
-  return getVenue(id)?.typicalArrival
+  return VENUE_BY_ID.get(id)
 }
 
 const STAFF_LANGUAGE_BY_COUNTRY: Record<Venue['country'], string> = {
