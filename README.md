@@ -53,9 +53,9 @@ The prohibited-items lists reflect each venue's published **bag policy**; they a
 
 CSP is enforced in `middleware.ts` (per-request nonce + `strict-dynamic`) on every response — that is the single source of truth. `next.config.js`'s `headers()` block does not set a CSP header; it doesn't need to, and adding one there would just be a second, redundant place to keep in sync. If CSP errors show up again, fix `middleware.ts`, not `next.config.js`.
 
-## Known UX tradeoff: RTL one-frame flash
+## RTL on first paint
 
-`app/layout.tsx` is a Server Component and can't read `localStorage`, so it always server-renders `lang="en" dir="ltr"`. A client-side effect (`components/RtlSync.tsx`) corrects `document.documentElement.lang`/`dir` immediately after mount for returning fans with a saved Arabic preference. This means Arabic-preference fans see one LTR frame before the correction on each load — accepted as a reasonable tradeoff rather than adding a cookie + middleware lang-detection layer for a one-frame flash affecting one of eight languages.
+`app/layout.tsx` is a Server Component and can't read `localStorage`, but `lib/storage.ts`'s `savePrefs()` mirrors just the language code into a `kickoff-lang` cookie (`SameSite=Lax`, no venue/fixture data) alongside the localStorage write. The layout reads that cookie via `cookies()` — already available since the layout is dynamic for the CSP nonce — validates it against the known language list, and renders the correct `lang`/`dir` on the very first byte; anything missing, unrecognized, or malformed falls back to `en`/`ltr`. The raw cookie value is never interpolated into the DOM, only the looked-up `Language` record. `components/RtlSync.tsx` still corrects `document.documentElement.lang`/`dir` client-side for the in-session Setup → Home transition, which doesn't do a full document reload.
 
 ## Trademark note
 

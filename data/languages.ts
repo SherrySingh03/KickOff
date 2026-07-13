@@ -11,6 +11,8 @@ export const languages: Language[] = [
   { code: 'ko', label: '한국어', rtl: false },
 ]
 
+const LANGUAGE_BY_CODE = new Map(languages.map((l) => [l.code, l]))
+
 export function getLanguage(code: string): Language | undefined {
-  return languages.find((l) => l.code === code)
+  return LANGUAGE_BY_CODE.get(code)
 }

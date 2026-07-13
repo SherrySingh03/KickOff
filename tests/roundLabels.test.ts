@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { getUiStrings } from '@/i18n/ui-strings'
-import { formatRoundLabel } from '@/lib/roundLabels'
+import { formatRoundLabel, teamLabel } from '@/lib/roundLabels'
 
 describe('formatRoundLabel', () => {
   it('formats a numbered matchday round', () => {
@@ -29,5 +29,32 @@ describe('formatRoundLabel', () => {
   it('falls back to the raw round string for an unrecognized value', () => {
     const strings = getUiStrings('en')
     expect(formatRoundLabel('Some Unknown Round', strings)).toBe('Some Unknown Round')
+  })
+})
+
+describe('teamLabel', () => {
+  it('returns the real team name when not TBD', () => {
+    const strings = getUiStrings('en')
+    expect(teamLabel('Mexico', false, strings)).toBe('Mexico')
+  })
+
+  it('returns the localized TBD label when the team is a placeholder code', () => {
+    const strings = getUiStrings('en')
+    expect(teamLabel('W101', true, strings)).toBe('TBD')
+  })
+
+  it('ignores the raw team string entirely when isTbd is true, even if it looks like a real name', () => {
+    const strings = getUiStrings('en')
+    expect(teamLabel('Mexico', true, strings)).toBe('TBD')
+  })
+
+  it('returns an empty-string team name unchanged when not TBD', () => {
+    const strings = getUiStrings('en')
+    expect(teamLabel('', false, strings)).toBe('')
+  })
+
+  it('translates the TBD label per language', () => {
+    const strings = getUiStrings('es')
+    expect(teamLabel('L73', true, strings)).toBe('Por determinar')
   })
 })
