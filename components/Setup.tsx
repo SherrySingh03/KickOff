@@ -6,6 +6,7 @@ import { getFixtures } from '@/lib/fixtures'
 import { formatRoundLabel, teamLabel } from '@/lib/roundLabels'
 import { LanguagePicker } from './LanguagePicker'
 import { Icon } from './Icon'
+import { Logo } from './Logo'
 import { savePrefs } from '@/lib/storage'
 import { syncDocumentLanguage } from './RtlSync'
 import { getUiStrings } from '@/i18n/ui-strings'
@@ -100,9 +101,7 @@ export function Setup({ onComplete, initialPrefs }: SetupProps) {
     <main className="mx-auto flex h-dvh max-w-[520px] flex-col px-6">
     <div className="flex-1 space-y-7 overflow-y-auto py-12">
       <div>
-        <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-sm bg-pine text-on-dark">
-          <Icon name="stadium" size={22} />
-        </div>
+        <Logo size={40} className="mb-5" />
         <h1 className="text-3xl font-semibold tracking-[-0.02em] text-ink">{strings.setupTitle}</h1>
         <p className="mt-1.5 text-base leading-relaxed text-ink-muted">{strings.setupSubtitle}</p>
       </div>
